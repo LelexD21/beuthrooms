@@ -5,10 +5,10 @@ Gruppe: Team 7
 ## Teammitglieder
 - [ ] Sophy Burkert, M: , Email: 
 - [ ] Daniel Szygula, M: , Email: 
-- [ ] Mirac Tosun, M: s877563 , Email: s72828@bht-berlin.de 
+- [ ] Mirac Tosun, M: s877563, Email: s72828@bht-berlin.de 
 - [ ] Vivian Wagner, M: , Email: 
 - [ ] Lisa Sodmann, M: , Email: 
-- [ ] Lea Schnecke, M: , Email: 
+- [ ] Lea Schnecke, M: s923675, Email: s51359@bht-berlin.de
 
 ## Projektbeschreibung
 Horrorspiel, 3D, Ego-Perspektive, Hochschule: Haus A
