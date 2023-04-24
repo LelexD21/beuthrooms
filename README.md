@@ -3,12 +3,12 @@ Projekt (SoSe23)
 Gruppe: Team 7
 
 ## Teammitglieder
-• Sophy Burkert, M: , Email: 
-• Daniel Szygula, M: , Email: 
-• Mirac Tosun, M: s877563 , Email: s72828@bht-berlin.de 
-• Vivian Wagner, M: , Email: 
-• Lisa Sodmann, M: , Email: 
-• Lea Schnecke, M: , Email: 
+- [ ] Sophy Burkert, M: , Email: 
+- [ ] Daniel Szygula, M: , Email: 
+- [ ] Mirac Tosun, M: s877563 , Email: s72828@bht-berlin.de 
+- [ ] Vivian Wagner, M: , Email: 
+- [ ] Lisa Sodmann, M: , Email: 
+- [ ] Lea Schnecke, M: , Email: 
 
 ## Projektbeschreibung
 Horrorspiel, 3D, Ego-Perspektive, Hochschule: Haus A
