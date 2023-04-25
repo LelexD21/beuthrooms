@@ -10,8 +10,24 @@ Gruppe: Team 7
 - [ ] Lisa Sodmann, M: , Email: 
 - [ ] Lea Schnecke, M: s923675, Email: s51359@bht-berlin.de
 
+##Team Orga
+- [ ] Kontaktperson zum Dozenten: 
+- [ ] Optionen für einen festen Termin: 1. Do 12-13 Uhr, 2. Do 14-15 Uhr, 3. Do 15-16 Uhr
+- [ ] Team Meetups sind immer Mittwoch abends ab ***
+
 ## Projektbeschreibung
-Horrorspiel, 3D, Ego-Perspektive, Hochschule: Haus A
+Wir wollen ein Horror-Videospiel mit Unity programmieren. Dieses soll man allein in 3D
+in der Ego-Perspektive spielen. Der vorläufige Titel des Spiels ist "Beuthrooms", da
+das Spiel an der Hochschule im Gebäude A spielen soll. Ziel des Spiels ist es lebend
+aus dem Gebäude der Hochschule zu entkommen. Das Spiel wird so starten, dass der
+Spieler in einem verlassenen Gebäude aufwacht und herausfinden muss, wie er aus dem
+Gebäude fliehen kann. Zum Abschließen des Spiels wird der Spieler Gegenstände, wie
+Schlüssel oder Ähnliches suchen, um weiter im Spiel voranzukommen. Der Spieler wird
+aber nicht allein sein, sondern von Monstern in Form von Professoren verfolgt werden.
+Diese Monster können den Spieler töten und man muss von einem Checkpoint neu anfangen.
+Außerdem soll man Hinweise finden, die mehr über die Hintergrundgeschichte preisgeben.
+Wenn der Spieler es lebend aus dem Gebäude geschafft hat, wacht man in einer Vorlesung
+auf, in der man eingeschlafen ist und erfährt das alles nur ein Traum war.
 
 ## Tech Stack
 • GitLab
