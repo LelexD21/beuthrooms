@@ -3,7 +3,7 @@ Projekt (SoSe23)
 Gruppe: Team 7
 
 ## Teammitglieder
-- [ ] Sophy Burkert, M: , Email: 
+- [ ] Sophy Burkert, M: , Email: s51142@bht-berlin.de
 - [ ] Daniel Szygula, M: , Email: 
 - [ ] Mirac Tosun, M: s877563, Email: s72828@bht-berlin.de 
 - [ ] Vivian Wagner, M: , Email: 
