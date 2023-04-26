@@ -30,10 +30,10 @@ Wenn der Spieler es lebend aus dem Gebäude geschafft hat, wacht man in einer Vo
 auf, in der man eingeschlafen ist und erfährt das alles nur ein Traum war.
 
 ## Tech Stack
-• GitLab
-• Discord 
-• Blender
-• 3D LiDAR Scan
+- GitLab
+- Discord 
+- Blender
+- 3D LiDAR Scan
 
 ## License
 MIT License
