@@ -4,16 +4,16 @@ Gruppe: Team 7
 
 ## Teammitglieder
 - [ ] Sophy Burkert, M: 916851, Email: s51142@bht-berlin.de
-- [ ] Daniel Szygula, M: , Email: 
+- [ ] Daniel Szygula, M: 882830 , Email: s75329@bht-berlin.de 
 - [ ] Mirac Tosun, M: 877563, Email: s72828@bht-berlin.de 
-- [ ] Vivian Wagner, M: , Email: 
+- [ ] Vivian Wagner, M: 926328, Email: s86204@bht-berlin.de 
 - [ ] Lisa Sodmann, M: , Email: 
 - [ ] Lea Schnecke, M: 923675, Email: s51359@bht-berlin.de
 
 ## Team Orga
 - [ ] Kontaktperson zum Dozenten: Sophy Burkert
-- [ ] Optionen für einen festen Termin: 1. Do 12-13 Uhr, 2. Do 14-15 Uhr, 3. Do 15-16 Uhr
-- [ ] Team Meetups sind immer Mittwoch abends in Discord
+- [ ] Optionen für einen festen Termin: 1. Mo zwischen 10-12 Uhr, (2. Do 12-13 Uhr, 3. Do 14-15 Uhr, 4. Do 15-16 Uhr) Merke: Donnerstag können nicht alle aus dem Team anwesend sein!
+- [ ] Interne Team Meetups sind immer Mittwoch oder Donnerstag abends in Discord
 
 ## Projektbeschreibung
 Wir wollen ein Horror-Videospiel mit Unity programmieren. Dieses soll man allein in 3D
