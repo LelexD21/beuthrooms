@@ -7,7 +7,7 @@ Gruppe: Team 7
 - [ ] Daniel Szygula, M: 882830 , Email: s75329@bht-berlin.de 
 - [ ] Mirac Tosun, M: 877563, Email: s72828@bht-berlin.de 
 - [ ] Vivian Wagner, M: 926328, Email: s86204@bht-berlin.de 
-- [ ] Lisa Sodmann, M: , Email: 
+- [ ] Lisa Sodmann, M: 923907, Email: s55788@bht-berlin.de 
 - [ ] Lea Schnecke, M: 923675, Email: s51359@bht-berlin.de
 
 ## Team Orga
