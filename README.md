@@ -12,7 +12,7 @@ Gruppe: Team 7
 
 ## Team Orga
 - [ ] Kontaktperson zum Dozenten: Sophy Burkert
-- [ ] Optionen für einen festen Termin: 1. Mo zwischen 10-12 Uhr, (2. Do 12-13 Uhr, 3. Do 14-15 Uhr, 4. Do 15-16 Uhr) Merke: Donnerstag können nicht alle aus dem Team anwesend sein!
+- [ ] Optionen für einen festen Termin: 1. Mo 11-12 Uhr, (2. Do 12-13 Uhr, 3. Do 14-15 Uhr, 4. Do 15-16 Uhr) Merke: Donnerstag können nicht alle aus dem Team anwesend sein!
 - [ ] Interne Team Meetups sind immer Mittwoch oder Donnerstag abends in Discord
 
 ## Projektbeschreibung
