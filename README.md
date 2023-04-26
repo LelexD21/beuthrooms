@@ -10,7 +10,7 @@ Gruppe: Team 7
 - [ ] Lisa Sodmann, M: , Email: 
 - [ ] Lea Schnecke, M: 923675, Email: s51359@bht-berlin.de
 
-##Team Orga
+## Team Orga
 - [ ] Kontaktperson zum Dozenten: Sophy Burkert
 - [ ] Optionen für einen festen Termin: 1. Do 12-13 Uhr, 2. Do 14-15 Uhr, 3. Do 15-16 Uhr
 - [ ] Team Meetups sind immer Mittwoch abends in Discord
