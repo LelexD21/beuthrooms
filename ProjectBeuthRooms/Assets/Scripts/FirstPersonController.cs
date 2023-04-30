@@ -13,13 +13,18 @@ namespace StarterAssets
 	{
 		[Header("Player")]
 		[Tooltip("Move speed of the character in m/s")]
-		public float MoveSpeed = 4.0f;
+		public float MoveSpeed = 2.0f;
 		[Tooltip("Sprint speed of the character in m/s")]
-		public float SprintSpeed = 6.0f;
+		public float SprintSpeed = 5.0f;
 		[Tooltip("Rotation speed of the character")]
+		public float NormalSprintSpeed = 5.0f;
 		public float RotationSpeed = 1.0f;
 		[Tooltip("Acceleration and deceleration")]
 		public float SpeedChangeRate = 10.0f;
+
+		public float Stamina = 5.0f;
+
+		public float MaxStamina = 5.0f;
 
 		[Space(10)]
 		[Tooltip("The height the player can jump")]
@@ -153,9 +158,24 @@ namespace StarterAssets
 
 		private void Move()
 		{
-			// set target speed based on move speed, sprint speed and if sprint is pressed
+			if (_input.sprint)
+			{
+				Stamina = Mathf.Clamp(Stamina - (1.0f * Time.deltaTime), 0.0f, MaxStamina);
+				if (Stamina <= 0.0f)
+				{
+					SprintSpeed = MoveSpeed;
+				}
+			}
+			else
+			{
+				Stamina = Mathf.Clamp(Stamina + (3.0f * Time.deltaTime), 0.0f, MaxStamina);
+				if (Stamina == MaxStamina)
+				{
+					SprintSpeed = NormalSprintSpeed;
+				}
+			}
+			
 			float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
-
 			// a simplistic acceleration and deceleration designed to be easy to remove, replace, or iterate upon
 
 			// note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
