@@ -1,17 +1,16 @@
 # Entwicklungszeitplan
 
 ---
-- [Entwicklungszeitplan](#entwicklungszeitplan)
-  - [1.	Funktionales Minimum (ca. 1 Monat)](#1funktionales-minimum-ca-1-monat)
-    - [Woche 1-2 (KW17/18):](#woche-1-2-kw1718)
-    - [Woche 3-4 (KW19/20):](#woche-3-4-kw1920)
-  - [2.	Minimalziel (ca. 1 Monat):](#2minimalziel-ca-1-monat)
-    - [Woche 5-6 (KW21/22):](#woche-5-6-kw2122)
-    - [Woche 7-8 (KW23/24):](#woche-7-8-kw2324)
-  - [3.	Ziel (ca. 1 Monat):](#3ziel-ca-1-monat)
-    - [Woche 9-10 (KW 25/26):](#woche-9-10-kw-2526)
-    - [Woche 11-12 (KW 27/28):](#woche-11-12-kw-2728)
-  - [4.	Wunschziel:](#4wunschziel)
+1. [Funktionales Minimum](#1funktionales-minimum-ca-1-monat)
+  1. [KW17/18](#woche-1-2-kw1718)
+  2. [KW19/20](#woche-3-4-kw1920)
+2. [Minimalziel](#2minimalziel-ca-1-monat)
+  1. [KW21/22](#woche-5-6-kw2122)
+  2. [KW23/24](#woche-7-8-kw2324)
+3. [Ziel](#3ziel-ca-1-monat)
+  1. [KW 25/26](#woche-9-10-kw-2526)
+  2. [KW 27/28](#woche-11-12-kw-2728)
+4. [Wunschziel](#4wunschziel)
 ---
 
 ## 1.	Funktionales Minimum (ca. 1 Monat)
