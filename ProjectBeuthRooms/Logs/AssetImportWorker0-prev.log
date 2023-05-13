@@ -22,7 +22,7 @@ AssetImportWorker0
 -logFile
 Logs/AssetImportWorker0.log
 -srvPort
-53514
+57152
 Successfully changed project path to: /Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms
 /Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
@@ -54,11 +54,11 @@ Successfully changed project path to: /Users/Orhan/Unity/projectbeuthrooms/Proje
     "memorysetup-temp-allocator-size-cloud-worker=32768"
     "memorysetup-temp-allocator-size-gi-baking-worker=262144"
     "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [4593565184] Host "[IP] 192.168.178.84 [Port] 0 [Flags] 2 [Guid] 3942738472 [EditorId] 3942738472 [Version] 1048832 [Id] OSXEditor(0,iMac.fritz.box) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
+Player connection [4613189120] Host "[IP] 192.168.178.84 [Port] 0 [Flags] 2 [Guid] 1577012613 [EditorId] 1577012613 [Version] 1048832 [Id] OSXEditor(0,Macintosh.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
 
-Player connection [4593565184] Host "[IP] 192.168.178.84 [Port] 0 [Flags] 2 [Guid] 3942738472 [EditorId] 3942738472 [Version] 1048832 [Id] OSXEditor(0,iMac.fritz.box) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [4613189120] Host "[IP] 192.168.178.84 [Port] 0 [Flags] 2 [Guid] 1577012613 [EditorId] 1577012613 [Version] 1048832 [Id] OSXEditor(0,Macintosh.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
 
-Refreshing native plugins compatible for Editor in 205.57 ms, found 2 plugins.
+Refreshing native plugins compatible for Editor in 199.78 ms, found 2 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Initialize engine version: 2021.3.23f1 (213b516bf396)
 [Subsystems] Discovering subsystems at path /Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/Resources/UnitySubsystems
@@ -73,42 +73,146 @@ Initialize mono
 Mono path[0] = '/Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/Managed'
 Mono path[1] = '/Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/MonoBleedingEdge/lib/mono/unityjit-macos'
 Mono config path = '/Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56568
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56718
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: /Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/PlaybackEngines/MacStandaloneSupport/UnityEditor.OSXStandalone.Extensions.dll
-Registered in 0.009014 seconds.
+Registered in 0.011223 seconds.
 Native extension for OSXStandalone target not found
-Refreshing native plugins compatible for Editor in 203.08 ms, found 2 plugins.
+Refreshing native plugins compatible for Editor in 208.12 ms, found 2 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Mono: successfully reloaded assembly
-- Completed reload, in  1.273 seconds
+- Completed reload, in  1.245 seconds
 Domain Reload Profiling:
-	ReloadAssembly (1275ms)
-		BeginReloadAssembly (246ms)
+	ReloadAssembly (1245ms)
+		BeginReloadAssembly (239ms)
 			ExecutionOrderSort (0ms)
 			DisableScriptedObjects (0ms)
 			BackupInstance (0ms)
 			ReleaseScriptingObjects (0ms)
 			CreateAndSetChildDomain (1ms)
-		EndReloadAssembly (859ms)
-			LoadAssemblies (253ms)
+		EndReloadAssembly (836ms)
+			LoadAssemblies (247ms)
 			RebuildTransferFunctionScriptingTraits (0ms)
-			SetupTypeCache (198ms)
+			SetupTypeCache (197ms)
 			ReleaseScriptCaches (0ms)
-			RebuildScriptCaches (45ms)
-			SetupLoadedEditorAssemblies (530ms)
+			RebuildScriptCaches (49ms)
+			SetupLoadedEditorAssemblies (509ms)
 				LogAssemblyErrors (0ms)
-				InitializePlatformSupportModulesInManaged (12ms)
-				SetLoadedEditorAssemblies (0ms)
-				RefreshPlugins (203ms)
+				InitializePlatformSupportModulesInManaged (9ms)
+				SetLoadedEditorAssemblies (2ms)
+				RefreshPlugins (208ms)
 				BeforeProcessingInitializeOnLoad (2ms)
-				ProcessInitializeOnLoadAttributes (234ms)
-				ProcessInitializeOnLoadMethodAttributes (79ms)
+				ProcessInitializeOnLoadAttributes (223ms)
+				ProcessInitializeOnLoadMethodAttributes (65ms)
 				AfterProcessingInitializeOnLoad (0ms)
 				EditorAssembliesLoaded (0ms)
 			ExecutionOrderSort2 (0ms)
 			AwakeInstancesAfterBackupRestoration (0ms)
 Platform modules already initialized, skipping
 Registering precompiled user dll's ...
-Registered in 0.003573 seconds.
+Registered in 0.003639 seconds.
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory doesn't match image /Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms/Library/PackageCache/com.unity.visualscripting@1.8.0/Editor/VisualScripting.Core/Dependencies/YamlDotNet/Unity.VisualScripting.YamlDotNet.dll
+Symbol file LoadedFromMemory doesn't match image /Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms/Library/PackageCache/com.unity.visualscripting@1.8.0/Editor/VisualScripting.Core/Dependencies/DotNetZip/Unity.VisualScripting.IonicZip.dll
+Native extension for OSXStandalone target not found
+Refreshing native plugins compatible for Editor in 213.60 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Mono: successfully reloaded assembly
+- Completed reload, in  4.471 seconds
+Domain Reload Profiling:
+	ReloadAssembly (4472ms)
+		BeginReloadAssembly (180ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (10ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (43ms)
+		EndReloadAssembly (4123ms)
+			LoadAssemblies (844ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (662ms)
+			ReleaseScriptCaches (1ms)
+			RebuildScriptCaches (167ms)
+			SetupLoadedEditorAssemblies (2386ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (5ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (214ms)
+				BeforeProcessingInitializeOnLoad (174ms)
+				ProcessInitializeOnLoadAttributes (631ms)
+				ProcessInitializeOnLoadMethodAttributes (1359ms)
+				AfterProcessingInitializeOnLoad (2ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (5ms)
+Platform modules already initialized, skipping
+========================================================================
+Worker process is ready to serve import requests
+Launching external process: /Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/Tools/UnityShaderCompiler
+Launched and connected shader compiler UnityShaderCompiler after 0.09 seconds
+Refreshing native plugins compatible for Editor in 1.29 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 7025 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 80 unused Assets / (2.9 MB). Loaded Objects now: 7463.
+Memory consumption went from 353.4 MB to 350.5 MB.
+Total: 7.096799 ms (FindLiveObjects: 0.630948 ms CreateObjectMapping: 0.620250 ms MarkObjects: 4.489618 ms  DeleteObjects: 1.354327 ms)
+
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:framework-osx-AVFoundation: e770b220cccbd017edd2c1fefb359320 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Import Request.
+  Time since last request: 477964.658526 seconds.
+  path: Assets/Wand/Wandfeuer-material/FE_handle stainless 02.mat
+  artifactKey: Guid(5f7a7475148ca4f7f9ca7f007dba94d1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Wand/Wandfeuer-material/FE_handle stainless 02.mat using Guid(5f7a7475148ca4f7f9ca7f007dba94d1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'cd2f6cc7fbc1e38bfca36a9b4543186f') in 6.303926 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000138 seconds.
+  path: Assets/Wand/Wandfeuer-material/FE_range.mat
+  artifactKey: Guid(f740969fc1f1b4a14819a4bf30b1ea71) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Wand/Wandfeuer-material/FE_range.mat using Guid(f740969fc1f1b4a14819a4bf30b1ea71) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '687bc2785c84f4c519b2f6257d9209f2') in 0.185516 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000105 seconds.
+  path: Assets/Wand/Wandfeuer-material/FE_black only.mat
+  artifactKey: Guid(ccafea8003e3c4e78974d9f6e7f2c417) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Wand/Wandfeuer-material/FE_black only.mat using Guid(ccafea8003e3c4e78974d9f6e7f2c417) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '3893ccb2cff054e9ed9029d92a76e02b') in 0.111375 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000332 seconds.
+  path: Assets/Wand/Wandfeuer-material/FE_bottom.mat
+  artifactKey: Guid(413c5bbd34e5341f48adf1d5974e8d5d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Wand/Wandfeuer-material/FE_bottom.mat using Guid(413c5bbd34e5341f48adf1d5974e8d5d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'bebdfe1bffda3f9aca36bf58ec3e584e') in 0.140939 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000155 seconds.
+  path: Assets/Tür+Wand/Türrahmen-material/Black Plastic.002.mat
+  artifactKey: Guid(a516bb84d5df640f8b98d09a2df7c7ab) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Tür+Wand/Türrahmen-material/Black Plastic.002.mat using Guid(a516bb84d5df640f8b98d09a2df7c7ab) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0f31113a45a78c38bb070f8bf0d51a2e') in 0.145477 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000102 seconds.
+  path: Assets/Tür+Wand/Turrahmen-offen.fbx
+  artifactKey: Guid(082b5f875cfb24dcbbdf431f22c5db05) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Tür+Wand/Turrahmen-offen.fbx using Guid(082b5f875cfb24dcbbdf431f22c5db05) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '908633e7fa455051060cbd0b67b1a8d2') in 1.575212 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 162.655410 seconds.
+  path: Assets/Tür+Wand/Türrahmen-material/Material.006.mat
+  artifactKey: Guid(e035ea7400ff34e48a4d287ee17d1212) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Tür+Wand/Türrahmen-material/Material.006.mat using Guid(e035ea7400ff34e48a4d287ee17d1212) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0fc1ca0a04e34a73f9d1e4a1ba1de79c') in 0.058226 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000087 seconds.
+  path: Assets/Tür+Wand/Türrahmen-material/prah.002.mat
+  artifactKey: Guid(3a6b19c68ac3146549efcf83f9f875ea) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Tür+Wand/Türrahmen-material/prah.002.mat using Guid(3a6b19c68ac3146549efcf83f9f875ea) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'a1ddd93c942d320d86d1bf7c9fe66265') in 0.025323 seconds 

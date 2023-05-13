@@ -1,0 +1,284 @@
+Unity Editor version:    2021.3.23f1 (213b516bf396)
+Branch:                  2021.3/staging
+Build type:              Release
+Batch mode:              YES
+macOS version:           Version 11.6 (Build 20G165)
+Darwin version:          20.6.0
+Architecture:            x86_64
+Running under Rosetta:   NO
+Available memory:        16384 MB
+Using pre-set license
+Pro License: YES
+
+COMMAND LINE ARGUMENTS:
+/Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/MacOS/Unity
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker0
+-projectPath
+/Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms
+-logFile
+Logs/AssetImportWorker0.log
+-srvPort
+58235
+Successfully changed project path to: /Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms
+/Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [4689759744] Host "[IP] 192.168.178.84 [Port] 0 [Flags] 2 [Guid] 2952650606 [EditorId] 2952650606 [Version] 1048832 [Id] OSXEditor(0,Macintosh.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
+
+Player connection [4689759744] Host "[IP] 192.168.178.84 [Port] 0 [Flags] 2 [Guid] 2952650606 [EditorId] 2952650606 [Version] 1048832 [Id] OSXEditor(0,Macintosh.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
+
+Refreshing native plugins compatible for Editor in 212.21 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 2021.3.23f1 (213b516bf396)
+[Subsystems] Discovering subsystems at path /Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms/Assets
+GfxDevice: creating device client; threaded=0; jobified=0
+iMac preferred device: AMD Radeon R9 M390 (high power)
+Metal devices available: 1
+0: AMD Radeon R9 M390 (high power)
+Using device AMD Radeon R9 M390 (high power)
+Initializing Metal device caps: AMD Radeon R9 M390
+Initialize mono
+Mono path[0] = '/Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/Managed'
+Mono path[1] = '/Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/MonoBleedingEdge/lib/mono/unityjit-macos'
+Mono config path = '/Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56718
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: /Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/PlaybackEngines/MacStandaloneSupport/UnityEditor.OSXStandalone.Extensions.dll
+Registered in 0.007140 seconds.
+Native extension for OSXStandalone target not found
+Refreshing native plugins compatible for Editor in 180.32 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Mono: successfully reloaded assembly
+- Completed reload, in  1.160 seconds
+Domain Reload Profiling:
+	ReloadAssembly (1161ms)
+		BeginReloadAssembly (240ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (0ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (1ms)
+		EndReloadAssembly (771ms)
+			LoadAssemblies (249ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (190ms)
+			ReleaseScriptCaches (0ms)
+			RebuildScriptCaches (46ms)
+			SetupLoadedEditorAssemblies (455ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (9ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (180ms)
+				BeforeProcessingInitializeOnLoad (1ms)
+				ProcessInitializeOnLoadAttributes (206ms)
+				ProcessInitializeOnLoadMethodAttributes (58ms)
+				AfterProcessingInitializeOnLoad (0ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (0ms)
+Platform modules already initialized, skipping
+Registering precompiled user dll's ...
+Registered in 0.003660 seconds.
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory doesn't match image /Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms/Library/PackageCache/com.unity.visualscripting@1.8.0/Editor/VisualScripting.Core/Dependencies/YamlDotNet/Unity.VisualScripting.YamlDotNet.dll
+Symbol file LoadedFromMemory doesn't match image /Users/Orhan/Unity/projectbeuthrooms/ProjectBeuthRooms/Library/PackageCache/com.unity.visualscripting@1.8.0/Editor/VisualScripting.Core/Dependencies/DotNetZip/Unity.VisualScripting.IonicZip.dll
+Native extension for OSXStandalone target not found
+Refreshing native plugins compatible for Editor in 185.88 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Mono: successfully reloaded assembly
+- Completed reload, in  3.950 seconds
+Domain Reload Profiling:
+	ReloadAssembly (3951ms)
+		BeginReloadAssembly (168ms)
+			ExecutionOrderSort (0ms)
+			DisableScriptedObjects (8ms)
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (44ms)
+		EndReloadAssembly (3623ms)
+			LoadAssemblies (616ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (602ms)
+			ReleaseScriptCaches (1ms)
+			RebuildScriptCaches (139ms)
+			SetupLoadedEditorAssemblies (2221ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (4ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (186ms)
+				BeforeProcessingInitializeOnLoad (158ms)
+				ProcessInitializeOnLoadAttributes (566ms)
+				ProcessInitializeOnLoadMethodAttributes (1304ms)
+				AfterProcessingInitializeOnLoad (3ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (5ms)
+Platform modules already initialized, skipping
+========================================================================
+Worker process is ready to serve import requests
+Launching external process: /Applications/Unity/Hub/Editor/2021.3.23f1/Unity.app/Contents/Tools/UnityShaderCompiler
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Refreshing native plugins compatible for Editor in 1.20 ms, found 2 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 7025 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 80 unused Assets / (2.9 MB). Loaded Objects now: 7463.
+Memory consumption went from 354.1 MB to 351.2 MB.
+Total: 9.161180 ms (FindLiveObjects: 0.693295 ms CreateObjectMapping: 0.865519 ms MarkObjects: 6.079159 ms  DeleteObjects: 1.521897 ms)
+
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:framework-osx-AVFoundation: e770b220cccbd017edd2c1fefb359320 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Import Request.
+  Time since last request: 481526.068767 seconds.
+  path: Assets/Klassenzimmer/Klassenzimmer.fbx
+  artifactKey: Guid(02f3332e7d5b54c6ea4191b4008ec55d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/Klassenzimmer.fbx using Guid(02f3332e7d5b54c6ea4191b4008ec55d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '932d6e75b9bc6344a8353cdd981df9a7') in 4.736321 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 738.191624 seconds.
+  path: Assets/Klassenzimmer/klassenraum-material
+  artifactKey: Guid(37daebe85f44c49e1af9be29464ebc7f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/klassenraum-material using Guid(37daebe85f44c49e1af9be29464ebc7f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '2f64f87f59532c0cada35c4aa7b48969') in 0.042603 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 7.072489 seconds.
+  path: Assets/Klassenzimmer/Klassenzimmer.fbx
+  artifactKey: Guid(02f3332e7d5b54c6ea4191b4008ec55d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/Klassenzimmer.fbx using Guid(02f3332e7d5b54c6ea4191b4008ec55d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '3311644af35de0e0e0068b896fa3dfdb') in 2.170303 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 11805.138750 seconds.
+  path: Assets/Klassenzimmer/texture
+  artifactKey: Guid(2c201e51d31a240b1a3a54815f61be92) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture using Guid(2c201e51d31a240b1a3a54815f61be92) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'df016812fbd8477d0f452fd0fa213797') in 0.032499 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 145.038099 seconds.
+  path: Assets/Klassenzimmer/texture/base_paintedPlasterWall.jpg
+  artifactKey: Guid(b51befb1ef0fd4f56a52ae5ecaec0c37) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/base_paintedPlasterWall.jpg using Guid(b51befb1ef0fd4f56a52ae5ecaec0c37) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '64e1eb5f3c3f13d0e7fbdcfe65ef3ef1') in 2.054307 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000713 seconds.
+  path: Assets/Klassenzimmer/texture/Plastic011_2K_Displacement.jpg
+  artifactKey: Guid(baf34eb58211f4e2d84550ae426c611d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Plastic011_2K_Displacement.jpg using Guid(baf34eb58211f4e2d84550ae426c611d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '29f43f29690a83eb2ecc0a9e11a96e9f') in 0.103738 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000146 seconds.
+  path: Assets/Klassenzimmer/texture/Wood_Base_01_ambientocclusion.jpg
+  artifactKey: Guid(b970ebec95b1747f29e85f469aba364c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Wood_Base_01_ambientocclusion.jpg using Guid(b970ebec95b1747f29e85f469aba364c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '8b2ea764779ad8521837aed42e918458') in 0.014850 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000122 seconds.
+  path: Assets/Klassenzimmer/texture/WoodFlooring062_COL_1K.jpg
+  artifactKey: Guid(17c6b69a38746400eb1d2386fa0938e0) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/WoodFlooring062_COL_1K.jpg using Guid(17c6b69a38746400eb1d2386fa0938e0) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '244276b548e36203aea0e9a3fc88686a') in 0.120840 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000119 seconds.
+  path: Assets/Klassenzimmer/texture/Wood_Base_01_metallic.jpg
+  artifactKey: Guid(3ea0f2f65fe614e438f70fc0109a5312) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Wood_Base_01_metallic.jpg using Guid(3ea0f2f65fe614e438f70fc0109a5312) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '24d4dc63e2300e19cb92cf23c0a038dd') in 0.110418 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000075 seconds.
+  path: Assets/Klassenzimmer/texture/Wood088_4K_Roughness.jpg
+  artifactKey: Guid(6cecc382523f84aa786b5a6a1a762367) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Wood088_4K_Roughness.jpg using Guid(6cecc382523f84aa786b5a6a1a762367) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '51a7feeba1a90b3ed25f04208470484a') in 0.108325 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000100 seconds.
+  path: Assets/Klassenzimmer/texture/Plastic011_2K_Roughness.jpg
+  artifactKey: Guid(7ae8966212c6b43f7bc1628657b23747) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Plastic011_2K_Roughness.jpg using Guid(7ae8966212c6b43f7bc1628657b23747) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '1991506e48d7b47661718e363449de71') in 0.086199 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000126 seconds.
+  path: Assets/Klassenzimmer/texture/Wood088_4K_NormalGL.jpg
+  artifactKey: Guid(a1a9955df7ed64ea0973b1d44cbdc4c8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Wood088_4K_NormalGL.jpg using Guid(a1a9955df7ed64ea0973b1d44cbdc4c8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'dbaea3bef55e47661bb8a054db08695b') in 0.286090 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000146 seconds.
+  path: Assets/Klassenzimmer/texture/TexturesCom_Overlay_Abstract_512_overlay.tif
+  artifactKey: Guid(60ffc9555d46a4a4ba66b266f8ba7ab5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/TexturesCom_Overlay_Abstract_512_overlay.tif using Guid(60ffc9555d46a4a4ba66b266f8ba7ab5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '29158ff14f2712e336683e8bbd70be5b') in 2.259666 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000089 seconds.
+  path: Assets/Klassenzimmer/texture/Rubber_floor_normal.jpg
+  artifactKey: Guid(9e482110d99a448cc8da3079f7ba863c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Rubber_floor_normal.jpg using Guid(9e482110d99a448cc8da3079f7ba863c) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '9ed3570d29c7c1a20ecf5a78693ee705') in 0.070750 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000139 seconds.
+  path: Assets/Klassenzimmer/texture/Plastic011_2K_Normal.jpg
+  artifactKey: Guid(193192b7dacdf4705b5b8a86b49d7eb8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Plastic011_2K_Normal.jpg using Guid(193192b7dacdf4705b5b8a86b49d7eb8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'c2fd4bd60b2fd69986a869dc33b5e320') in 0.123723 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000085 seconds.
+  path: Assets/Klassenzimmer/texture/tiled_plane_DefaultMaterial_Normal.jpg
+  artifactKey: Guid(fa273ae21192e45c1af768198d238670) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/tiled_plane_DefaultMaterial_Normal.jpg using Guid(fa273ae21192e45c1af768198d238670) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0a9eb9551eb1e99b72defc8ec345f0ee') in 0.126603 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000085 seconds.
+  path: Assets/Klassenzimmer/texture/Rubber_floor_height.jpg
+  artifactKey: Guid(cbb203edb93c449ea87dbae92e8836b7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Rubber_floor_height.jpg using Guid(cbb203edb93c449ea87dbae92e8836b7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd54a178550ea3bb3e97e7605acd44ec7') in 0.085110 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 0.000082 seconds.
+  path: Assets/Klassenzimmer/texture/Rubber_floor_AO_R_S.jpg
+  artifactKey: Guid(9f504c860e92247c9bc4d2fed27c6226) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Klassenzimmer/texture/Rubber_floor_AO_R_S.jpg using Guid(9f504c860e92247c9bc4d2fed27c6226) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '9f022f26059bd08743ae33857ba56869') in 0.195396 seconds 
+========================================================================
+Received Import Request.
+  Time since last request: 527.503548 seconds.
+  path: Packages/com.unity.inputsystem/InputSystem/Editor/Icons/Stick@2x.png
+  artifactKey: Guid(5881d226463a047cb8db57c9cb0ebc0f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Packages/com.unity.inputsystem/InputSystem/Editor/Icons/Stick@2x.png using Guid(5881d226463a047cb8db57c9cb0ebc0f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '841bfa936ea45a15676f0481838e015f') in 2.157752 seconds 
