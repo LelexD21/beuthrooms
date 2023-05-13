@@ -34,6 +34,8 @@ auf, in der man eingeschlafen ist und erfährt das alles nur ein Traum war.
 - Discord 
 - Blender
 - 3D LiDAR Scan
+- Magix Music Maker
+- Figma
 
 ## License
 MIT License
