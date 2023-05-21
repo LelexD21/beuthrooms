@@ -202,7 +202,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 305392216}
   m_LocalRotation: {x: -0, y: 0.7646571, z: -0, w: -0.6444375}
-  m_LocalPosition: {x: 0.06, y: 0.71, z: 0.55}
+  m_LocalPosition: {x: -0.28, y: 0.71, z: 0.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -254,7 +254,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4693822e92abf142a8bd8c686cf0618, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sensi: 100
+  sensi: 200
   player: {fileID: 1193059845}
 --- !u!1 &366242159
 GameObject:
@@ -447,7 +447,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1193059841}
   m_LocalRotation: {x: -0, y: 0.056803316, z: -0, w: 0.99838537}
-  m_LocalPosition: {x: 8.71, y: 0.96, z: -0.79}
+  m_LocalPosition: {x: 17.08, y: 0.96, z: 3.33}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -824,8 +824,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2146954882}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.96, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -6.3, y: 2.02, z: 12.43}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

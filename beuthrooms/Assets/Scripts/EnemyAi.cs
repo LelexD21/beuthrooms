@@ -15,8 +15,9 @@ public class EnemyAi : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        //SpawnRandomly();
         player = GameObject.FindGameObjectWithTag("Player").transform;
-        randomDestination = transform.position;
+        randomDestination = transform.position; 
     }
 
     // Update is called once per frame
@@ -82,6 +83,16 @@ public class EnemyAi : MonoBehaviour
 
         Vector3 randomDestination = new Vector3(randomX, randomY, transform.position.z);
         return randomDestination;
+    }
+
+    private void SpawnRandomly(){
+        float spawnminX = -100f;
+        float spawnmaxX = 100f;
+        float spawnminY = -1e0f;
+        float spawnmaxY = 100f;
+
+        float randomSpawnX = Random.Range(spawnminX, spawnmaxX);
+        float randomSpawnY = Random.Range(spawnminY, spawnmaxY);
     }
 }
 
