@@ -16,6 +16,8 @@ public class FirstPersonController : MonoBehaviour
     [Header("Keybinds")]
     [SerializeField] private KeyCode sprintKey = KeyCode.LeftShift;
     [SerializeField] private KeyCode sneakKey = KeyCode.LeftControl;
+    [SerializeField] private KeyCode invKey = KeyCode.I;
+    [SerializeField] private KeyCode interactionKey = KeyCode.E;
 
     [Header("Camera")]
     [SerializeField] private GameObject CinemachineCameraTarget;
@@ -30,6 +32,10 @@ public class FirstPersonController : MonoBehaviour
     private float vertInput;
     private bool isGrounded = true;
     private Vector3 velocity;
+
+    [Header("Inventory")]
+    [SerializeField] private GameObject inv;
+    private bool invOpen = false;
 
     private void Awake()
     {
@@ -49,6 +55,10 @@ public class FirstPersonController : MonoBehaviour
     {
         GroundCheck();
         Movement();
+        if(Input.GetKeyUp(invKey)) {
+            invOpen = !invOpen;
+            inv.SetActive(invOpen);
+        }
     }
 
     private void FixedUpdate()
@@ -116,5 +126,9 @@ public class FirstPersonController : MonoBehaviour
             velocity.y += gravity * Time.deltaTime;
             controller.Move(velocity * Time.deltaTime);
         }
+    }
+
+    private void Interaction() {
+        
     }
 }
