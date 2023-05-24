@@ -93,6 +93,7 @@ public class FirstPersonController : MonoBehaviour
     {
         horiInput = Input.GetAxis("Horizontal");
         vertInput = Input.GetAxis("Vertical");
+
         Vector3 move = transform.right * horiInput + transform.forward * vertInput;
         //sneak
         transform.localScale= new Vector3(transform.localScale.x , startYScale , transform.localScale.z);
