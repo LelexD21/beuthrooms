@@ -73,8 +73,8 @@ public class FirstPersonController : MonoBehaviour
 
     private void Movement()
     {
-        horiInput = Input.GetAxis("Horizontal");
-        vertInput = Input.GetAxis("Vertical");
+        horiInput = Input.GetAxis("Vertical");
+        vertInput = Input.GetAxis("Horizontal");
 
         Vector3 move = transform.right * horiInput + transform.forward * vertInput;
 
