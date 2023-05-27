@@ -12,6 +12,10 @@ public class EnemyAi : MonoBehaviour
     private Vector3 randomDestination;
     private bool isMoving;
 
+    public int damage = 10;
+    public float attackInt = 1f;
+    private float attackTime;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -23,15 +27,27 @@ public class EnemyAi : MonoBehaviour
     // Update is called once per frame
    private void Update()
     {
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+    float distanceToPlayer = Vector3.Distance(transform.position, player.position);
         if (distanceToPlayer <= detectionRadius)
         {
             isPlayerInRange = true;
             isMoving = false;
+
+            // Überprüfen, ob es Zeit für den nächsten Angriff ist
+            if (attackTime >= attackInt)
+            {
+                AttackPlayer();
+                attackTime = 0f;
+            }
+            else
+            {
+                attackTime += Time.deltaTime;
+            }
         }
         else
         {
             isPlayerInRange = false;
+            attackTime = 0f;
         }
 
         if (isPlayerInRange)
@@ -70,6 +86,7 @@ public class EnemyAi : MonoBehaviour
             }
         }
     }
+    
     private Vector3 GetRandomDestination()
     {
         //Bereich indem sich das Monster bewegt
@@ -93,6 +110,15 @@ public class EnemyAi : MonoBehaviour
 
         float randomSpawnX = Random.Range(spawnminX, spawnmaxX);
         float randomSpawnY = Random.Range(spawnminY, spawnmaxY);
+    }
+
+    //Attack Method
+    private void AttackPlayer(){
+        /*PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
+        if (playerHealth != null)
+        {
+            playerHealth.TakeDamage(damage);
+        }*/
     }
 }
 
