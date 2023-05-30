@@ -17,6 +17,7 @@ public class Collectible : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            OnCollected?.Invoke();
             Destroy(gameObject);
         }
     }

@@ -8,9 +8,12 @@ public class Flashlight : MonoBehaviour
     [SerializeField] GameObject FlashlightLight;
     private bool flashlightOn = false;
 
+    public float batterie = 5.0f;
+
     void Start()
     {
         FlashlightLight.gameObject.SetActive(false);
+        Collectible.OnCollected += IncreaseBatteryLife;
     }
     void Update()
     {
@@ -27,5 +30,19 @@ public class Flashlight : MonoBehaviour
                 flashlightOn = false;
             }
         }
+        if(flashlightOn)
+        {
+            batterie = Mathf.Clamp(batterie - (1.0f * Time.deltaTime), 0.0f, float.MaxValue);
+            if(batterie == 0.0f)
+            {
+                FlashlightLight.gameObject.SetActive(false);
+                flashlightOn = false;
+            }
+        }
+    }
+    private void IncreaseBatteryLife()
+    {
+        batterie += 5.0f;
+        batterie = Mathf.Clamp(batterie, 0.0f, float.MaxValue);
     }
 }
