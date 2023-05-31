@@ -2163,3 +2163,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FlashlightLight: {fileID: 1179892940}
+  batterie: 5
