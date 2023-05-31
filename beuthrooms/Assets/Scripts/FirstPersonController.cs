@@ -40,6 +40,11 @@ public class FirstPersonController : MonoBehaviour
     [Header("Inventory")]
     [SerializeField] private GameObject inv;
     private bool invOpen = false;
+    
+    [Header("Sound")]
+    public bool isMoving;
+    public AudioSource audioSource;
+    public AudioClip schrittSound;
 
     private void Awake()
     {
@@ -57,16 +62,44 @@ public class FirstPersonController : MonoBehaviour
         //sneak
         startYScale = transform.localScale.y;
 
+        //sound
+        audioSource = GetComponent<AudioSource>();
+        audioSource.clip = schrittSound;
+
     }
 
     private void Update()
     {
         GroundCheck();
         Movement();
+
+        //audio
         if(Input.GetKeyUp(invKey)) {
             invOpen = !invOpen;
             inv.SetActive(invOpen);
         }
+
+         {
+        isMoving = (horiInput != 0 || vertInput != 0);
+        
+        
+         if (isMoving && !audioSource.isPlaying)
+        {
+            audioSource.Play();
+        }
+         if (Input.GetKey(sneakKey))
+        {
+        isMoving = false; // Setze isMoving explizit auf false
+        audioSource.Stop(); // Stoppe den Soundeffekt
+        } else if (Input.GetKey(sprintKey))
+        {
+        audioSource.pitch = 1.5f; // Beispielwert, passe ihn nach Bedarf an
+        }
+        else
+        {
+        audioSource.pitch = 1.0f; // Standardpitch, wenn nicht gesprintet wird
+        }
+    }
     }
 
     private void FixedUpdate()
@@ -97,7 +130,7 @@ public class FirstPersonController : MonoBehaviour
         Vector3 move = transform.right * horiInput + transform.forward * vertInput;
         //sneak
         transform.localScale= new Vector3(transform.localScale.x , startYScale , transform.localScale.z);
-
+        
         if (Input.GetKey(sprintKey))
         {
             stamina = Mathf.Clamp(stamina - (1.0f * Time.deltaTime), 0.0f, maxStamina);
@@ -110,6 +143,7 @@ public class FirstPersonController : MonoBehaviour
             else
             {
                 controller.Move(move * moveSpeed * Time.deltaTime);
+                
             }
 
             velocity.y += gravity * Time.deltaTime;
