@@ -6,9 +6,10 @@ public class PlayerSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject playerPrefab; // Der Spieler-Präfab
     private GameObject currentPlayer; // Referenz auf den aktuellen Spieler
-
+    public Transform groundCheck;
     private void Awake()
     {
+        FindGroundCheck();
         if (FindObjectOfType<PlayerSpawner>() != this)
         {
             Destroy(gameObject);
@@ -57,4 +58,33 @@ public class PlayerSpawner : MonoBehaviour
         }
         SpawnPlayer();
     }
+    private bool IsGrounded()
+    {
+        RaycastHit hit;
+        float groundDistance = 0.2f; // Die Distanz, um den Boden zu überprüfen (angepasst je nach Spiel)
+        Vector3 rayOrigin = transform.position + (Vector3.up * 0.1f); // Offset vom Spieler zum Bodencheck (angepasst je nach Spiel)
+
+        if (Physics.Raycast(rayOrigin, Vector3.down, out hit, groundDistance))
+        {
+            return true; // Der Spieler steht auf dem Boden
+        }
+        else
+        {
+            return false; // Der Spieler steht nicht auf dem Boden
+        }
+    }
+
+    private void FindGroundCheck()
+{
+    Transform groundCheckTransform = transform.Find("GroundCheck");
+    if (groundCheckTransform != null)
+    {
+        groundCheck = groundCheckTransform;
+    }
+    else
+    {
+        Debug.LogWarning("GroundCheck object not found. Make sure it is a child of the Player object.");
+    }
+}
+
 }
