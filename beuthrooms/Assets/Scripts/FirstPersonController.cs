@@ -16,6 +16,8 @@ public class FirstPersonController : MonoBehaviour
     [Header("Keybinds")]
     [SerializeField] private KeyCode sprintKey = KeyCode.LeftShift;
     [SerializeField] private KeyCode sneakKey = KeyCode.LeftControl;
+    [SerializeField] private KeyCode invKey = KeyCode.I;
+    [SerializeField] private KeyCode interactionKey = KeyCode.E;
 
     [Header("Camera")]
     [SerializeField] private GameObject CinemachineCameraTarget;
@@ -31,6 +33,14 @@ public class FirstPersonController : MonoBehaviour
     private bool isGrounded = true;
     private Vector3 velocity;
 
+    [Header("sneakCamera")]
+    public float crouchYScale = 0.5f;
+    public float startYScale;
+
+    [Header("Inventory")]
+    [SerializeField] private GameObject inv;
+    private bool invOpen = false;
+
     private void Awake()
     {
         if (CinemachineCameraTarget == null)
@@ -43,12 +53,20 @@ public class FirstPersonController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
+
+        //sneak
+        startYScale = transform.localScale.y;
+
     }
 
     private void Update()
     {
         GroundCheck();
         Movement();
+        if(Input.GetKeyUp(invKey)) {
+            invOpen = !invOpen;
+            inv.SetActive(invOpen);
+        }
     }
 
     private void FixedUpdate()
@@ -77,6 +95,8 @@ public class FirstPersonController : MonoBehaviour
         vertInput = Input.GetAxis("Vertical");
 
         Vector3 move = transform.right * horiInput + transform.forward * vertInput;
+        //sneak
+        transform.localScale= new Vector3(transform.localScale.x , startYScale , transform.localScale.z);
 
         if (Input.GetKey(sprintKey))
         {
@@ -98,9 +118,11 @@ public class FirstPersonController : MonoBehaviour
         else if (Input.GetKey(sneakKey))
         {
             controller.Move(move * sneakSpeed * Time.deltaTime);
-
             velocity.y += gravity * Time.deltaTime;
-            controller.Move(velocity * Time.deltaTime);         
+            controller.Move(velocity * Time.deltaTime);      
+            //sneak
+            transform.localScale= new Vector3(transform.localScale.x , crouchYScale , transform.localScale.z);
+            rb.AddForce(Vector3.down * 5f, ForceMode.Impulse);
         }
         else
         {
@@ -116,5 +138,9 @@ public class FirstPersonController : MonoBehaviour
             velocity.y += gravity * Time.deltaTime;
             controller.Move(velocity * Time.deltaTime);
         }
+    }
+
+    private void Interaction() {
+        
     }
 }
