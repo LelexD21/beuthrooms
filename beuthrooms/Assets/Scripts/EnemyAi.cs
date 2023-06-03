@@ -11,10 +11,12 @@ public class EnemyAi : MonoBehaviour
     private Transform player;
     private Vector3 randomDestination;
     private bool isMoving;
+    private Rigidbody monsterRigidbody;
 
-    public int damage = 10;
-    public float attackInt = 1f;
-    private float attackTime;
+    public int damage = 30;
+
+
+ 
 
     // Start is called before the first frame update
     void Start()
@@ -31,24 +33,8 @@ public class EnemyAi : MonoBehaviour
         {
             isPlayerInRange = true;
             isMoving = false;
-
-            // Überprüfen, ob es Zeit für den nächsten Angriff ist
-            if (attackTime >= attackInt)
-            {
-                AttackPlayer();
-                attackTime = 0f;
-            }
-            else
-            {
-                attackTime += Time.deltaTime;
-            }
         }
-        else
-        {
-            isPlayerInRange = false;
-            attackTime = 0f;
-        }
-
+      
         if (isPlayerInRange)
         {
             Vector3 direction = (player.position - transform.position).normalized;
@@ -101,13 +87,16 @@ public class EnemyAi : MonoBehaviour
         return randomDestination;
     }
 
-    //Attack Method
-    private void AttackPlayer(){
-        /*PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
-        if (playerHealth != null)
+   private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
         {
-            playerHealth.TakeDamage(damage);
-        }*/
+            Player player = collision.gameObject.GetComponent<Player>();
+            if (player != null)
+            {
+                player.TakeDamage(damage);
+            }
+        }
     }
 }
 
