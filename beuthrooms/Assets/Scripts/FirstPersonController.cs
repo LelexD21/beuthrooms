@@ -41,6 +41,9 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private GameObject inv;
     private bool invOpen = false;
 
+    [Header("sonstiges")]
+    private Collectible currentCollectible;
+
     private void Awake()
     {
         if (CinemachineCameraTarget == null)
@@ -66,6 +69,15 @@ public class FirstPersonController : MonoBehaviour
         if(Input.GetKeyUp(invKey)) {
             invOpen = !invOpen;
             inv.SetActive(invOpen);
+        }
+
+        if (Input.GetKeyDown(interactionKey))
+        {
+            if (currentCollectible != null)
+            {
+                currentCollectible.OnCollectKeyPressed();
+                currentCollectible = null;
+            }
         }
     }
 
@@ -138,7 +150,23 @@ public class FirstPersonController : MonoBehaviour
             controller.Move(velocity * Time.deltaTime);
         }
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        Collectible collectible = other.GetComponent<Collectible>();
+        if (collectible != null)
+        {
+            currentCollectible = collectible;
+        }
+    }
 
+    private void OnTriggerExit(Collider other)
+    {
+        Collectible collectible = other.GetComponent<Collectible>();
+        if (collectible != null && collectible == currentCollectible)
+        {
+            currentCollectible = null;
+        }
+    }
     private void Interaction() {
         
     }
