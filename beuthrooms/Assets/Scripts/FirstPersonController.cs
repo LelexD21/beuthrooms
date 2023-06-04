@@ -40,6 +40,10 @@ public class FirstPersonController : MonoBehaviour
     [Header("Inventory")]
     [SerializeField] private GameObject inv;
     private bool invOpen = false;
+    
+    [Header("Sound")]
+    public bool isMoving;
+    public AudioManager audioManager;
 
     private void Awake()
     {
@@ -57,17 +61,45 @@ public class FirstPersonController : MonoBehaviour
         //sneak
         startYScale = transform.localScale.y;
 
+        //sound
+        audioManager = GameObject.FindGameObjectWithTag("SoundController").GetComponent<AudioManager>();
+
     }
 
     private void Update()
     {
         GroundCheck();
         Movement();
-        if(Input.GetKeyUp(invKey)) {
+
+        if(Input.GetKeyUp(invKey)) 
+        {
             invOpen = !invOpen;
             inv.SetActive(invOpen);
         }
+
+    isMoving = (horiInput != 0 || vertInput != 0);
+
+    if (isMoving)
+    {
+        if (Input.GetKey(sprintKey))
+        {
+            audioManager.PlayFootstepSoundFaster();
+        }
+        else
+        {
+            audioManager.PlayFootstepSound();
+        }
     }
+    else
+    {
+        audioManager.StopFootstepSound();
+    }
+
+    if (Input.GetKey(sneakKey))
+    {
+        audioManager.StopFootstepSound();
+    }
+}
 
     private void FixedUpdate()
     {
@@ -97,7 +129,7 @@ public class FirstPersonController : MonoBehaviour
         Vector3 move = transform.right * horiInput + transform.forward * vertInput;
         //sneak
         transform.localScale= new Vector3(transform.localScale.x , startYScale , transform.localScale.z);
-
+        
         if (Input.GetKey(sprintKey))
         {
             stamina = Mathf.Clamp(stamina - (1.0f * Time.deltaTime), 0.0f, maxStamina);
@@ -110,6 +142,7 @@ public class FirstPersonController : MonoBehaviour
             else
             {
                 controller.Move(move * moveSpeed * Time.deltaTime);
+                
             }
 
             velocity.y += gravity * Time.deltaTime;
