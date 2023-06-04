@@ -75,10 +75,10 @@ public class EnemyAi : MonoBehaviour
     private Vector3 GetRandomDestination()
     {
         //Bereich indem sich das Monster bewegt
-        float minX = -100f;
+        float minX = 100f;
         float maxX = 100f;
-        float minY = -1e0f;
-        float maxY = 100f;
+        float minY = 0f;
+        float maxY = 0f;
 
         float randomX = Random.Range(minX, maxX);
         float randomY = Random.Range(minY, maxY);
