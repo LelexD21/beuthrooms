@@ -11,11 +11,16 @@ public class EnemyAi : MonoBehaviour
     private Transform player;
     private Vector3 randomDestination;
     private bool isMoving;
+    private Rigidbody monsterRigidbody;
+
+    public int damage = 30;
+
+
+ 
 
     // Start is called before the first frame update
     void Start()
     {
-        //SpawnRandomly();
         player = GameObject.FindGameObjectWithTag("Player").transform;
         randomDestination = transform.position; 
     }
@@ -23,17 +28,13 @@ public class EnemyAi : MonoBehaviour
     // Update is called once per frame
    private void Update()
     {
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+    float distanceToPlayer = Vector3.Distance(transform.position, player.position);
         if (distanceToPlayer <= detectionRadius)
         {
             isPlayerInRange = true;
             isMoving = false;
         }
-        else
-        {
-            isPlayerInRange = false;
-        }
-
+      
         if (isPlayerInRange)
         {
             Vector3 direction = (player.position - transform.position).normalized;
@@ -70,13 +71,14 @@ public class EnemyAi : MonoBehaviour
             }
         }
     }
+    
     private Vector3 GetRandomDestination()
     {
         //Bereich indem sich das Monster bewegt
-        float minX = -100f;
+        float minX = 100f;
         float maxX = 100f;
-        float minY = -1e0f;
-        float maxY = 100f;
+        float minY = 0f;
+        float maxY = 0f;
 
         float randomX = Random.Range(minX, maxX);
         float randomY = Random.Range(minY, maxY);
@@ -85,14 +87,16 @@ public class EnemyAi : MonoBehaviour
         return randomDestination;
     }
 
-    private void SpawnRandomly(){
-        float spawnminX = -100f;
-        float spawnmaxX = 100f;
-        float spawnminY = -1e0f;
-        float spawnmaxY = 100f;
-
-        float randomSpawnX = Random.Range(spawnminX, spawnmaxX);
-        float randomSpawnY = Random.Range(spawnminY, spawnmaxY);
+   private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            BarManager playerBar = collision.gameObject.GetComponent<BarManager>();
+            if (player != null)
+            {
+                 playerBar.TakeDamage(damage);
+            }
+        }
     }
 }
 
