@@ -221,9 +221,10 @@ GameObject:
   - component: {fileID: 292421242}
   - component: {fileID: 292421246}
   - component: {fileID: 292421247}
+  - component: {fileID: 292421248}
   m_Layer: 0
   m_Name: Monster
-  m_TagString: Untagged
+  m_TagString: SoundController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -323,7 +324,6 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 0
-  playerdetected: {fileID: 1699993635}
   audioManager: {fileID: 1185883705}
 --- !u!54 &292421247
 Rigidbody:
@@ -341,6 +341,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &292421248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292421241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe30ed5cfe6c8434fbe24c96e69f770f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerdetected: {fileID: 1699993635}
+  ambienteSound: {fileID: 378237032}
+  footsteps: {fileID: 565099677}
 --- !u!1 &378237030
 GameObject:
   m_ObjectHideFlags: 0
@@ -1145,11 +1160,11 @@ GameObject:
   - component: {fileID: 1185883705}
   m_Layer: 0
   m_Name: SoundController
-  m_TagString: AudioManager
+  m_TagString: SoundController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1185883704
 Transform:
   m_ObjectHideFlags: 0

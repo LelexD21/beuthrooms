@@ -43,8 +43,6 @@ public class FirstPersonController : MonoBehaviour
     
     [Header("Sound")]
     public bool isMoving;
-    public AudioSource audioSource;
-    public AudioClip schrittSound;
     public AudioManager audioManager;
 
     private void Awake()
@@ -64,9 +62,7 @@ public class FirstPersonController : MonoBehaviour
         startYScale = transform.localScale.y;
 
         //sound
-        audioSource = GetComponent<AudioSource>();
-        audioSource.clip = schrittSound;
-        audioManager = GameObject.FindGameObjectWithTag("AudioManager").GetComponent<AudioManager>();
+        audioManager = GameObject.FindGameObjectWithTag("SoundController").GetComponent<AudioManager>();
 
     }
 
@@ -75,31 +71,35 @@ public class FirstPersonController : MonoBehaviour
         GroundCheck();
         Movement();
 
-        //audio
-        if(Input.GetKeyUp(invKey)) {
+        if(Input.GetKeyUp(invKey)) 
+        {
             invOpen = !invOpen;
             inv.SetActive(invOpen);
         }
 
-         {
-        isMoving = (horiInput != 0 || vertInput != 0);
-        
-        
-         if (isMoving)
+    isMoving = (horiInput != 0 || vertInput != 0);
+
+    if (isMoving)
+    {
+        if (Input.GetKey(sprintKey))
+        {
+            audioManager.PlayFootstepSoundFaster();
+        }
+        else
         {
             audioManager.PlayFootstepSound();
-        } else {
-            audioManager.StopFootstepSound();
-        }
-         if (Input.GetKey(sneakKey))
-        {
-            audioManager.StopFootstepSound();
-        } else if (Input.GetKey(sprintKey))
-        {
-         audioManager.PlayFootstepSoundFaster();
         }
     }
+    else
+    {
+        audioManager.StopFootstepSound();
     }
+
+    if (Input.GetKey(sneakKey))
+    {
+        audioManager.StopFootstepSound();
+    }
+}
 
     private void FixedUpdate()
     {

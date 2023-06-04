@@ -6,7 +6,6 @@ public class AudioManager : MonoBehaviour
 {
     public AudioSource playerdetected;
     public AudioSource ambienteSound;
-
     public AudioSource footsteps;
     private bool isChasing;
     private bool isMoving;
@@ -20,28 +19,33 @@ public class AudioManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
-       if (isChasing && !playerdetected.isPlaying)
+        if (isChasing)
         {
-           ambienteSound.Play(); 
-        } 
-    }
-
-     public void PlayChasingSound()
-    {
-        isChasing = true;
-        if (!playerdetected.isPlaying)
-        {
+            if(!playerdetected.isPlaying){
+            Debug.Log("Chasing: " + playerdetected.isPlaying);
             ambienteSound.Stop();
             playerdetected.Play();
-        } 
+            }
+        }
+        else if(!isChasing)
+        {
+            Debug.Log("Not Chasing: " + playerdetected.isPlaying);
+            if(!ambienteSound.isPlaying){
+                playerdetected.Stop();
+                ambienteSound.Play();
+            }
+           
+        }
     }
 
-    public void StopChasingSound()
+     public void StartChasing()
+    {
+       isChasing = true;  
+    }
+
+    public void StopChasing()
     {
         isChasing = false;
-        playerdetected.Stop();
-        ambienteSound.Play();
     }
 
     public void PlayFootstepSound()
