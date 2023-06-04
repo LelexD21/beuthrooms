@@ -51,6 +51,9 @@ public class FirstPersonController : MonoBehaviour
      [SerializeField] private float staminaDecreaseRate = 0.1f;
     private bool isSprinting = false;
 
+    [Header("sonstiges")]
+    private Collectible currentCollectible;
+
     private void Awake()
     {
         if (CinemachineCameraTarget == null)
@@ -94,6 +97,15 @@ public class FirstPersonController : MonoBehaviour
         else
         {
             audioManager.PlayFootstepSound();
+        }
+
+        if (Input.GetKeyDown(interactionKey))
+        {
+            if (currentCollectible != null)
+            {
+                currentCollectible.OnCollectKeyPressed();
+                currentCollectible = null;
+            }
         }
     }
     else
@@ -187,7 +199,23 @@ public class FirstPersonController : MonoBehaviour
             stamina = Mathf.Clamp(stamina, 0.0f, maxStamina);
         }
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        Collectible collectible = other.GetComponent<Collectible>();
+        if (collectible != null)
+        {
+            currentCollectible = collectible;
+        }
+    }
 
+    private void OnTriggerExit(Collider other)
+    {
+        Collectible collectible = other.GetComponent<Collectible>();
+        if (collectible != null && collectible == currentCollectible)
+        {
+            currentCollectible = null;
+        }
+    }
     private void Interaction() {
         
     }
