@@ -41,6 +41,8 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private GameObject inv;
     private bool invOpen = false;
 
+
+    [SerializeField] private TutorialQuests tutorialQuest;
     private void Awake()
     {
         if (CinemachineCameraTarget == null)
@@ -67,6 +69,7 @@ public class FirstPersonController : MonoBehaviour
             invOpen = !invOpen;
             inv.SetActive(invOpen);
         }
+        TutorialQuest();
     }
 
     private void FixedUpdate()
@@ -142,5 +145,17 @@ public class FirstPersonController : MonoBehaviour
 
     private void Interaction() {
         
+    }
+
+    private void TutorialQuest()
+    {
+        if (tutorialQuest.isActive)
+        {
+            tutorialQuest.goal.WASD_Controls();
+            if (tutorialQuest.goal.isReached())
+            {
+                tutorialQuest.Complete();
+            }
+        }
     }
 }
