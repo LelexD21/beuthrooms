@@ -54,6 +54,8 @@ public class FirstPersonController : MonoBehaviour
     [Header("sonstiges")]
     private Collectible currentCollectible;
 
+
+    [SerializeField] private TutorialQuests tutorialQuest;
     private void Awake()
     {
         if (CinemachineCameraTarget == null)
@@ -85,6 +87,7 @@ public class FirstPersonController : MonoBehaviour
             invOpen = !invOpen;
             inv.SetActive(invOpen);
         }
+        TutorialQuest();
 
     isMoving = (horiInput != 0 || vertInput != 0);
 
@@ -218,5 +221,17 @@ public class FirstPersonController : MonoBehaviour
     }
     private void Interaction() {
         
+    }
+
+    private void TutorialQuest()
+    {
+        if (tutorialQuest.isActive)
+        {
+            tutorialQuest.goal.WASD_Controls();
+            if (tutorialQuest.goal.isReached())
+            {
+                tutorialQuest.Complete();
+            }
+        }
     }
 }
