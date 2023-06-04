@@ -8,13 +8,15 @@ public class BarManager : MonoBehaviour
 {
     public Image healthbar;
     public float healthamount = 100f;
-    // Start is called before the first frame update
+    public Image staminaBar;
+    public float staminaamount = 5f;
+    private float maxStamina = 5f;
+
     void Start()
     {
-        
+        UpdateStaminaBar();
     }
 
-    // Update is called once per frame
     void Update()
     {
        if(healthamount <= 0){
@@ -30,8 +32,23 @@ public class BarManager : MonoBehaviour
     public void Heal(float healing){
         healthamount += healing;
         healthamount = Mathf.Clamp(healthamount, 0, 100);
-        healthbar.fillAmount = healthamount / 100f;
+        UpdateStaminaBar();   
+    }
 
-        
+    public void LoseStamina(float stamina){
+        staminaamount -= stamina;
+        staminaamount = Mathf.Clamp(staminaamount, 0f, maxStamina);
+        staminaBar.fillAmount = staminaamount / 5f;
+    }
+
+    public void FillStamina(float stamina){
+        staminaamount += stamina;
+        staminaamount = Mathf.Clamp(staminaamount, 0f, maxStamina);
+        UpdateStaminaBar();
+    }
+
+     private void UpdateStaminaBar()
+    {
+        staminaBar.fillAmount = staminaamount / maxStamina;
     }
 }
