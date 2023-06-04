@@ -47,6 +47,7 @@ public class Collectible : MonoBehaviour
         if (isCollectible)
         {
             Collect();
+            OnCollected?.Invoke(); 
         }
     }
 }
