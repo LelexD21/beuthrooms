@@ -12,6 +12,11 @@ public class EnemyAi : MonoBehaviour
     private Vector3 randomDestination;
     private bool isMoving;
 
+    //Audio
+    public AudioSource playerdetected;
+    public AudioManager audioManager;
+    
+
     // Start is called before the first frame update
     void Start()
     {
@@ -28,10 +33,13 @@ public class EnemyAi : MonoBehaviour
         {
             isPlayerInRange = true;
             isMoving = false;
+            audioManager.PlayChasingSound();
         }
         else
         {
             isPlayerInRange = false;
+            playerdetected.Stop();
+            audioManager.StopChasingSound();
         }
 
         if (isPlayerInRange)

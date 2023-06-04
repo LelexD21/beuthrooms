@@ -45,6 +45,7 @@ public class FirstPersonController : MonoBehaviour
     public bool isMoving;
     public AudioSource audioSource;
     public AudioClip schrittSound;
+    public AudioManager audioManager;
 
     private void Awake()
     {
@@ -65,6 +66,7 @@ public class FirstPersonController : MonoBehaviour
         //sound
         audioSource = GetComponent<AudioSource>();
         audioSource.clip = schrittSound;
+        audioManager = GameObject.FindGameObjectWithTag("AudioManager").GetComponent<AudioManager>();
 
     }
 
@@ -83,21 +85,18 @@ public class FirstPersonController : MonoBehaviour
         isMoving = (horiInput != 0 || vertInput != 0);
         
         
-         if (isMoving && !audioSource.isPlaying)
+         if (isMoving)
         {
-            audioSource.Play();
+            audioManager.PlayFootstepSound();
+        } else {
+            audioManager.StopFootstepSound();
         }
          if (Input.GetKey(sneakKey))
         {
-        isMoving = false; // Setze isMoving explizit auf false
-        audioSource.Stop(); // Stoppe den Soundeffekt
+            audioManager.StopFootstepSound();
         } else if (Input.GetKey(sprintKey))
         {
-        audioSource.pitch = 1.5f; // Beispielwert, passe ihn nach Bedarf an
-        }
-        else
-        {
-        audioSource.pitch = 1.0f; // Standardpitch, wenn nicht gesprintet wird
+         audioManager.PlayFootstepSoundFaster();
         }
     }
     }
