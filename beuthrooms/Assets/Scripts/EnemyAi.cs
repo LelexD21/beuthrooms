@@ -91,10 +91,10 @@ public class EnemyAi : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            Player player = collision.gameObject.GetComponent<Player>();
+            BarManager playerBar = collision.gameObject.GetComponent<BarManager>();
             if (player != null)
             {
-                player.TakeDamage(damage);
+                 playerBar.TakeDamage(damage);
             }
         }
     }
