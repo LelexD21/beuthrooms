@@ -2054,6 +2054,11 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.777
       objectReference: {fileID: 0}
+    - target: {fileID: 2944208491928118172, guid: f7067f3834abf4945ab75bd0744a76e8,
+        type: 3}
+      propertyPath: sensi
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 2944208491928118173, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: m_TagString
