@@ -8,6 +8,7 @@ public class EnemyAi : MonoBehaviour
     public float detectionRadius = 10f;
     public LayerMask obstacleLayer;
     private  bool isPlayerInRange = false;
+    private bool wasPlayerInRange = false;
     private Transform player;
     private Vector3 randomDestination;
     private bool isMoving;
@@ -18,23 +19,46 @@ public class EnemyAi : MonoBehaviour
 
  
 
+    //Audio
+    public AudioManager audioManager;
+    
+    
+
     // Start is called before the first frame update
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
-        randomDestination = transform.position; 
+        randomDestination = transform.position;
+        //audioManager = GameObject.Find("SoundController").GetComponent<AudioManager>(); 
+        audioManager = GetComponent<AudioManager>();
     }
 
     // Update is called once per frame
    private void Update()
     {
-    float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-        if (distanceToPlayer <= detectionRadius)
-        {
-            isPlayerInRange = true;
-            isMoving = false;
-        }
-      
+        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+    if (distanceToPlayer <= detectionRadius)
+    {
+        isPlayerInRange = true;
+        isMoving = false;
+    }
+    else
+    {
+        isPlayerInRange = false;
+        isMoving = false;
+    }
+
+    if (isPlayerInRange && !wasPlayerInRange)
+    {
+        audioManager.StartChasing();
+    }
+    else if (!isPlayerInRange && wasPlayerInRange)
+    {
+        audioManager.StopChasing();
+    }
+
+    wasPlayerInRange = isPlayerInRange;
+
         if (isPlayerInRange)
         {
             Vector3 direction = (player.position - transform.position).normalized;

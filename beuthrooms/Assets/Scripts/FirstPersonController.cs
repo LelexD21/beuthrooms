@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -41,12 +41,21 @@ public class FirstPersonController : MonoBehaviour
     [Header("Inventory")]
     [SerializeField] private GameObject inv;
     private bool invOpen = false;
+    
+    [Header("Sound")]
+    public bool isMoving;
+    public AudioManager audioManager;
 
      [Header("UI")]
     public BarManager barManager;
      [SerializeField] private float staminaDecreaseRate = 0.1f;
     private bool isSprinting = false;
 
+    [Header("sonstiges")]
+    private Collectible currentCollectible;
+
+
+    [SerializeField] private TutorialQuests tutorialQuest;
     private void Awake()
     {
         if (CinemachineCameraTarget == null)
@@ -62,17 +71,56 @@ public class FirstPersonController : MonoBehaviour
 
         //sneak
         startYScale = transform.localScale.y;
+
+        //sound
+        audioManager = GameObject.FindGameObjectWithTag("SoundController").GetComponent<AudioManager>();
+
     }
 
     private void Update()
     {
         GroundCheck();
         Movement();
-        if(Input.GetKeyUp(invKey)) {
+
+        if(Input.GetKeyUp(invKey)) 
+        {
             invOpen = !invOpen;
             inv.SetActive(invOpen);
         }
+        TutorialQuest();
+
+    isMoving = (horiInput != 0 || vertInput != 0);
+
+    if (isMoving)
+    {
+        if (Input.GetKey(sprintKey))
+        {
+            audioManager.PlayFootstepSoundFaster();
+        }
+        else
+        {
+            audioManager.PlayFootstepSound();
+        }
+
+        if (Input.GetKeyDown(interactionKey))
+        {
+            if (currentCollectible != null)
+            {
+                currentCollectible.OnCollectKeyPressed();
+                currentCollectible = null;
+            }
+        }
     }
+    else
+    {
+        audioManager.StopFootstepSound();
+    }
+
+    if (Input.GetKey(sneakKey))
+    {
+        audioManager.StopFootstepSound();
+    }
+}
 
     private void FixedUpdate()
     {
@@ -102,7 +150,7 @@ public class FirstPersonController : MonoBehaviour
         Vector3 move = transform.right * horiInput + transform.forward * vertInput;
         //sneak
         transform.localScale= new Vector3(transform.localScale.x , startYScale , transform.localScale.z);
-
+        
         if (Input.GetKey(sprintKey))
         {
             stamina = Mathf.Clamp(stamina - (1.0f * Time.deltaTime), 0.0f, maxStamina);
@@ -114,6 +162,7 @@ public class FirstPersonController : MonoBehaviour
             else
             {
                 controller.Move(move * moveSpeed * Time.deltaTime);
+                
             }
 
             velocity.y += gravity * Time.deltaTime;
@@ -153,8 +202,36 @@ public class FirstPersonController : MonoBehaviour
             stamina = Mathf.Clamp(stamina, 0.0f, maxStamina);
         }
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        Collectible collectible = other.GetComponent<Collectible>();
+        if (collectible != null)
+        {
+            currentCollectible = collectible;
+        }
+    }
 
+    private void OnTriggerExit(Collider other)
+    {
+        Collectible collectible = other.GetComponent<Collectible>();
+        if (collectible != null && collectible == currentCollectible)
+        {
+            currentCollectible = null;
+        }
+    }
     private void Interaction() {
         
+    }
+
+    private void TutorialQuest()
+    {
+        if (tutorialQuest.isActive)
+        {
+            tutorialQuest.goal.WASD_Controls();
+            if (tutorialQuest.goal.isReached())
+            {
+                tutorialQuest.Complete();
+            }
+        }
     }
 }
