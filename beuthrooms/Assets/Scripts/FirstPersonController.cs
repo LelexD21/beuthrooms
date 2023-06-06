@@ -53,6 +53,7 @@ public class FirstPersonController : MonoBehaviour
 
     [Header("sonstiges")]
     private Collectible currentCollectible;
+    private ItemPickUp currentPickUp;
 
 
     [SerializeField] private TutorialQuests tutorialQuest;
@@ -108,6 +109,11 @@ public class FirstPersonController : MonoBehaviour
             {
                 currentCollectible.OnCollectKeyPressed();
                 currentCollectible = null;
+            }
+            if (currentPickUp != null)
+            {
+                 currentPickUp.OnCollectKeyPressed();
+                currentPickUp = null;
             }
         }
     }
@@ -209,6 +215,12 @@ public class FirstPersonController : MonoBehaviour
         {
             currentCollectible = collectible;
         }
+
+        ItemPickUp pickups = other.GetComponent<ItemPickUp>();
+        if (pickups != null)
+        {
+            currentPickUp = pickups;
+        }
     }
 
     private void OnTriggerExit(Collider other)
@@ -217,6 +229,11 @@ public class FirstPersonController : MonoBehaviour
         if (collectible != null && collectible == currentCollectible)
         {
             currentCollectible = null;
+        }
+         ItemPickUp pickups = other.GetComponent<ItemPickUp>();
+        if (pickups != null && pickups == currentPickUp)
+        {
+            currentPickUp = null;
         }
     }
     private void Interaction() {
