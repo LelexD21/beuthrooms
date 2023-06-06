@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Zettel
   m_EditorClassIdentifier: 
   id: 2
-  itemName: Batterie
+  itemName: Zettel
   value: 0
   icon: {fileID: 21300000, guid: cb0eaa3d2ec8fc9489c9c1f54cd65c82, type: 3}
+  itemType: 1

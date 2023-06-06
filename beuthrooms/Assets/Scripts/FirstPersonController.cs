@@ -251,4 +251,11 @@ public class FirstPersonController : MonoBehaviour
             }
         }
     }
+    public void IncreaseStamina(int value){
+        stamina+= value;
+        barManager.FillStamina(10.0f * Time.deltaTime);
+    }
+    public void IncreaseHealth(int value){
+        //hp  +=value;
+    }
 }

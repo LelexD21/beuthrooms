@@ -15,7 +15,25 @@ public class InventoryManager : MonoBehaviour
     {
         Instance = this;
     }
+     void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.T)){
+            foreach (Transform child in ItemContent)
+            {
+                Destroy(child.gameObject);
+            }
+            foreach (var item in Items)
+            {
+                GameObject obj = Instantiate(InventoryItem, ItemContent);
+                var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
+                var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
 
+                itemName.text = item.itemName;
+                itemIcon.sprite = item.icon;
+            }
+        }
+    
+    }
     public void Add(Item item)
     {
         Items.Add(item);
@@ -25,18 +43,6 @@ public class InventoryManager : MonoBehaviour
     {
         Items.Remove(item);
     }
-    public void ListItems()
-    {
-        foreach (var item in Items)
-        {
-            GameObject obj = Instantiate(InventoryItem, ItemContent);
-            var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
-            var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
-
-            itemName.text = item.itemName;
-            itemIcon.sprite = item.icon;
-
-        }
-    }
+   
 
 }
