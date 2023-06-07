@@ -8,12 +8,13 @@ public class Collectible : MonoBehaviour
     public static event Action OnCollected;
     
     private bool isCollectible = false;
+    public float rotationSpeed = 50f;
 
 
     // Update is called once per frame
     void Update()
     {
-        transform.localRotation = Quaternion.Euler(90f, Time.time * 100f, 0);
+        transform.Rotate(Vector3.forward * rotationSpeed * Time.deltaTime);
     }
     private void OnEnable()
     {

@@ -37,10 +37,6 @@ public class FirstPersonController : MonoBehaviour
     [Header("sneakCamera")]
     public float crouchYScale = 0.5f;
     public float startYScale;
-
-    [Header("Inventory")]
-    [SerializeField] private GameObject inv;
-    private bool invOpen = false;
     
     [Header("Sound")]
     public bool isMoving;
@@ -53,6 +49,7 @@ public class FirstPersonController : MonoBehaviour
 
     [Header("sonstiges")]
     private Collectible currentCollectible;
+    private ItemPickUp currentPickUp;
 
     private void Awake()
     {
@@ -79,6 +76,7 @@ public class FirstPersonController : MonoBehaviour
     {
         GroundCheck();
         Movement();
+        TutorialQuest();
 
         if(Input.GetKeyUp(invKey)) 
         {
@@ -106,6 +104,11 @@ public class FirstPersonController : MonoBehaviour
                 currentCollectible.OnCollectKeyPressed();
                 currentCollectible = null;
             }
+            if (currentPickUp != null)
+            {
+                 currentPickUp.OnCollectKeyPressed();
+                currentPickUp = null;
+            }
         }
     }
     else
@@ -118,12 +121,10 @@ public class FirstPersonController : MonoBehaviour
         audioManager.StopFootstepSound();
     }
 }
-
     private void FixedUpdate()
     {
         
     }
-
     private void LateUpdate()
     {
         
@@ -206,6 +207,12 @@ public class FirstPersonController : MonoBehaviour
         {
             currentCollectible = collectible;
         }
+
+        ItemPickUp pickups = other.GetComponent<ItemPickUp>();
+        if (pickups != null)
+        {
+            currentPickUp = pickups;
+        }
     }
 
     private void OnTriggerExit(Collider other)
@@ -215,8 +222,32 @@ public class FirstPersonController : MonoBehaviour
         {
             currentCollectible = null;
         }
+         ItemPickUp pickups = other.GetComponent<ItemPickUp>();
+        if (pickups != null && pickups == currentPickUp)
+        {
+            currentPickUp = null;
+        }
     }
     private void Interaction() {
         
+    }
+
+    private void TutorialQuest()
+    {
+        if (tutorialQuest.isActive)
+        {
+            tutorialQuest.goal.WASD_Controls();
+            if (tutorialQuest.goal.isReached())
+            {
+                tutorialQuest.Complete();
+            }
+        }
+    }
+    public void IncreaseStamina(int value){
+        stamina+= value;
+        barManager.FillStamina(10.0f * Time.deltaTime);
+    }
+    public void IncreaseHealth(int value){
+        //hp  +=value;
     }
 }
