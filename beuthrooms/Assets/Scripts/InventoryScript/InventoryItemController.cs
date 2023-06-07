@@ -30,7 +30,10 @@ public class InventoryItemController : MonoBehaviour
        item = newItem;
     }
     
-    public void UseItem(){
+    public void UseItem(Item newItem){
+               item = newItem;
+    print("Hallo, ich bin ein CodeStarter");
+
         if(item)
         {
               switch(item.itemType)
