@@ -37,10 +37,6 @@ public class FirstPersonController : MonoBehaviour
     [Header("sneakCamera")]
     public float crouchYScale = 0.5f;
     public float startYScale;
-
-    [Header("Inventory")]
-    [SerializeField] private GameObject inv;
-    private bool invOpen = false;
     
     [Header("Sound")]
     public bool isMoving;
@@ -82,12 +78,6 @@ public class FirstPersonController : MonoBehaviour
     {
         GroundCheck();
         Movement();
-
-        if(Input.GetKeyUp(invKey)) 
-        {
-            invOpen = !invOpen;
-            inv.SetActive(invOpen);
-        }
         TutorialQuest();
 
     isMoving = (horiInput != 0 || vertInput != 0);

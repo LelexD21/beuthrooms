@@ -15,7 +15,7 @@ public class InventoryScript : MonoBehaviour
     }
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.T))
+        if(Input.GetKeyDown(KeyCode.I))
         {
             if(showInventory == false){
                 Cursor.visible = true; 

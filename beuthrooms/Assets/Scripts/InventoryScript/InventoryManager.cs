@@ -19,7 +19,7 @@ public class InventoryManager : MonoBehaviour
     }
      void Update()
     {
-        if(Input.GetKeyDown(KeyCode.T)){
+        if(Input.GetKeyDown(KeyCode.I)){
             foreach (Transform child in ItemContent)
             {
                 Destroy(child.gameObject);
