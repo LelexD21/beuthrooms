@@ -33,9 +33,9 @@ public class InventoryManager : MonoBehaviour
                 itemName.text = item.itemName;
                 itemIcon.sprite = item.icon;
             }
+            print(InventoryItems);
             SetInventoryItems();
         }
-    
     }
     public void Add(Item item)
     {
@@ -46,15 +46,29 @@ public class InventoryManager : MonoBehaviour
     {
         Items.Remove(item);
     }
+    
     public void SetInventoryItems()
     {
         InventoryItems = ItemContent.GetComponentsInChildren<InventoryItemController>();
 
+        foreach (var itemController in InventoryItems)
+        {
+            itemController.gameObject.SetActive(false);
+        }
         for (int i = 0; i < Items.Count; i++)
         {
-            InventoryItems[i].AddItem(Items[i]);
+            if (i < InventoryItems.Length)
+            {
+                InventoryItems[i].gameObject.SetActive(true);
+                InventoryItems[i].AddItem(Items[i]);
+            }
+            else
+            {
+                GameObject obj = Instantiate(InventoryItem, ItemContent);
+                var itemController = obj.GetComponent<InventoryItemController>();
+                itemController.AddItem(Items[i]);
+                InventoryItems = ItemContent.GetComponentsInChildren<InventoryItemController>();
+            }
         }
     }
-
-
 }

@@ -35,22 +35,27 @@ public class InventoryItemController : MonoBehaviour
     {
         if(item)
         {
-              switch(item.itemType)
-        {
-            case Item.ItemType.ClubMath:
-                controller.IncreaseStamina(500);
+            if(item.itemType == Item.ItemType.Zettel)
+            {
+                zettel.ShowPanel(); 
+
+            }
+            else
+            {
+                switch(item.itemType)
+                {
+                    case Item.ItemType.ClubMath:
+                        controller.IncreaseStamina(500);
+                        break;
+                    case Item.ItemType.Belasto:
+                        controller.IncreaseHealth(5);
+                        break;
+                    default:
+                            break;
+                }
                 RemoveItem();
-                break;
-            case Item.ItemType.Belasto:
-                controller.IncreaseHealth(5);
-                RemoveItem();
-                break;
-            case Item.ItemType.Zettel:
-                    zettel.ShowPanel(); 
-                    break;
-            default:
-                    break;
-        }
+
+            }
         }
     }
 }
