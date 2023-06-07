@@ -76,13 +76,6 @@ public class FirstPersonController : MonoBehaviour
     {
         GroundCheck();
         Movement();
-        TutorialQuest();
-
-        if(Input.GetKeyUp(invKey)) 
-        {
-            invOpen = !invOpen;
-            inv.SetActive(invOpen);
-        }
 
     isMoving = (horiInput != 0 || vertInput != 0);
 
@@ -232,17 +225,6 @@ public class FirstPersonController : MonoBehaviour
         
     }
 
-    private void TutorialQuest()
-    {
-        if (tutorialQuest.isActive)
-        {
-            tutorialQuest.goal.WASD_Controls();
-            if (tutorialQuest.goal.isReached())
-            {
-                tutorialQuest.Complete();
-            }
-        }
-    }
     public void IncreaseStamina(int value){
         stamina+= value;
         barManager.FillStamina(10.0f * Time.deltaTime);

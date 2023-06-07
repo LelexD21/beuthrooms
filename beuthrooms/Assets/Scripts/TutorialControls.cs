@@ -25,7 +25,7 @@ public class TutorialControls : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetMouseButtonDown(0))
+        if(Input.GetKeyDown(KeyCode.Space))
         {
             if (textComponet.text == lines[lineIndex])
             {
@@ -44,7 +44,7 @@ public class TutorialControls : MonoBehaviour
         lineIndex = 0;
         speakerIndex = 0;
         StartCoroutine(TypeLine());
-        StartCoroutine(TypeSpeaker());
+        TypeSpeaker();
     }
 
     IEnumerator TypeLine()
@@ -72,12 +72,12 @@ public class TutorialControls : MonoBehaviour
             {
                 speakerIndex++;
                 speaker.text = string.Empty;
-                StartCoroutine(TypeSpeaker());
+                TypeSpeaker();
             }
             else if (lineIndex > 2)
             {
                 speaker.text = string.Empty;
-                StartCoroutine(TypeSpeaker());
+                TypeSpeaker();
             }
         }
         else

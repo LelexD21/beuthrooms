@@ -33,6 +33,7 @@ public class InventoryItemController : MonoBehaviour
     
     public void UseItem()
     {
+        Debug.Log("test");
         if(item)
         {
             if(item.itemType == Item.ItemType.Zettel)

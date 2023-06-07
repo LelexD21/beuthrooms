@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 9033752023851861255}
   m_LocalRotation: {x: -0.70672536, y: 0.023222432, z: -0.023222469, w: 0.70672536}
   m_LocalPosition: {x: -11.5954, y: 0.1777, z: 14.0769}
-  m_LocalScale: {x: 84.84112, y: 105.348045, z: 100}
+  m_LocalScale: {x: 47.014706, y: 66.10346, z: 72.673}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
