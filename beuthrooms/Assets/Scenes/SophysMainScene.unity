@@ -2715,7 +2715,11 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+<<<<<<< HEAD:beuthrooms/Assets/Scenes/SophysMainScene.unity
 --- !u!4 &1315140643
+=======
+--- !u!4 &404086291
+>>>>>>> Map:beuthrooms/Assets/Scenes/Camera.unity
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
