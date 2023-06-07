@@ -127,12 +127,10 @@ public class FirstPersonController : MonoBehaviour
         audioManager.StopFootstepSound();
     }
 }
-
     private void FixedUpdate()
     {
         
     }
-
     private void LateUpdate()
     {
         

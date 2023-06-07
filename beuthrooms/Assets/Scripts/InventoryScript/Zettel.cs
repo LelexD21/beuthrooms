@@ -20,6 +20,5 @@ public class Zettel : MonoBehaviour
     public void ShowPanel()
     {
         panel.SetActive(true);
-        
     }
 }
