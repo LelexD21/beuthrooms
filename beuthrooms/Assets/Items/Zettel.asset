@@ -15,5 +15,5 @@ MonoBehaviour:
   id: 2
   itemName: Zettel
   value: 0
-  icon: {fileID: 21300000, guid: cb0eaa3d2ec8fc9489c9c1f54cd65c82, type: 3}
+  icon: {fileID: 21300000, guid: 3214a8d40be5db24ba0963975af2f958, type: 3}
   itemType: 1

@@ -7,10 +7,14 @@ public class ItemPickUp : MonoBehaviour
 {   
     public Item Item;
     public static event Action OnCollected;
-    
+    public float rotationSpeed = 50f;
+
     private bool isCollectible = false;
 
-
+    private void Update()
+    {
+        transform.Rotate(Vector3.forward * rotationSpeed * Time.deltaTime);
+    }
     private void OnEnable()
     {
         isCollectible = true;
@@ -45,6 +49,7 @@ public class ItemPickUp : MonoBehaviour
             Collect();
             InventoryManager.Instance.Add(Item);
             OnCollected?.Invoke(); 
+            Destroy(gameObject);
         }
     }
 }

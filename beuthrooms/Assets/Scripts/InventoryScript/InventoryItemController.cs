@@ -8,18 +8,19 @@ public class InventoryItemController : MonoBehaviour
 {
     public Item item;
     FirstPersonController controller;
+    Zettel zettel;
 
     void Start()
     {
-        controller = GetComponent<FirstPersonController>();
-
+        controller = FindObjectOfType<FirstPersonController>();
+        zettel = FindObjectOfType<Zettel>();
     }
 
     void Update()
     {
         
     }
-      public void RemoveItem()
+    public void RemoveItem()
     {
        InventoryManager.Instance.Remove(item);
        Destroy(gameObject);
@@ -30,26 +31,26 @@ public class InventoryItemController : MonoBehaviour
        item = newItem;
     }
     
-    public void UseItem(Item newItem){
-               item = newItem;
-    print("Hallo, ich bin ein CodeStarter");
-
+    public void UseItem()
+    {
         if(item)
         {
               switch(item.itemType)
         {
             case Item.ItemType.ClubMath:
-                controller.IncreaseStamina(5);
+                controller.IncreaseStamina(500);
+                RemoveItem();
                 break;
             case Item.ItemType.Belasto:
                 controller.IncreaseHealth(5);
+                RemoveItem();
                 break;
             case Item.ItemType.Zettel:
-                break;
+                    zettel.ShowPanel(); 
+                    break;
+            default:
+                    break;
         }
-        RemoveItem();
         }
     }
-
-
 }
