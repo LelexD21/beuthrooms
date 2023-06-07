@@ -31,7 +31,9 @@ public class InventoryItemController : MonoBehaviour
     }
     
     public void UseItem(){
-        switch(item.itemType)
+        if(item)
+        {
+              switch(item.itemType)
         {
             case Item.ItemType.ClubMath:
                 controller.IncreaseStamina(5);
@@ -43,6 +45,7 @@ public class InventoryItemController : MonoBehaviour
                 break;
         }
         RemoveItem();
+        }
     }
 
 
