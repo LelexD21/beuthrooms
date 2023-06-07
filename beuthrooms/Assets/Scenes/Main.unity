@@ -2778,7 +2778,7 @@ PrefabInstance:
         type: 3}
       propertyPath: barManager
       value: 
-      objectReference: {fileID: 499486130}
+      objectReference: {fileID: 1341333370}
     - target: {fileID: 2944208492150797817, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: maxStamina
@@ -6534,6 +6534,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8945313784879363710, guid: c034fa3ccd218d148810ae5790ef3fd3,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8945313785117569099, guid: c034fa3ccd218d148810ae5790ef3fd3,
         type: 3}
       propertyPath: m_RootOrder
@@ -6608,8 +6613,26 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 2142505268}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe30ed5cfe6c8434fbe24c96e69f770f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!82 &2142505270 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 8945313785533574362, guid: c034fa3ccd218d148810ae5790ef3fd3,
+    type: 3}
+  m_PrefabInstance: {fileID: 2142505268}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &2142505271 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 8945313785682845743, guid: c034fa3ccd218d148810ae5790ef3fd3,
+    type: 3}
+  m_PrefabInstance: {fileID: 2142505268}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &2142505272 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 8945313784405117028, guid: c034fa3ccd218d148810ae5790ef3fd3,
+    type: 3}
+  m_PrefabInstance: {fileID: 2142505268}
+  m_PrefabAsset: {fileID: 0}
