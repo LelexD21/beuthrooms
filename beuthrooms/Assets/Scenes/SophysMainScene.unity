@@ -1162,6 +1162,9 @@ MonoBehaviour:
   - Was ist passiert?
   - Benutze "WASD", um dich zu bewegen.
   - Sprinte mit "Shift" und schleiche mit "Strg".
+  - Druecke "F" um die Taschenlampe zu nutzen.
+  - Mit "E" kannst du Gegenstaende aufsammeln.
+  - "Das Inventar \xF6ffnest du mit \"I\"."
   speakerNames:
   - Spieler
   - Tutorial
@@ -2928,7 +2931,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1338201412
 Transform:
   m_ObjectHideFlags: 0
