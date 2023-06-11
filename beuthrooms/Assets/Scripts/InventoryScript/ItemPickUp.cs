@@ -15,14 +15,6 @@ public class ItemPickUp : MonoBehaviour
     {
         transform.Rotate(Vector3.forward * rotationSpeed * Time.deltaTime);
     }
-    private void OnEnable()
-    {
-        isCollectible = true;
-    }
-    private void OnDisable()
-    {
-        isCollectible = false;
-    }
     public void Collect()
     {
         gameObject.SetActive(false);
