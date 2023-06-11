@@ -1748,7 +1748,7 @@ PrefabInstance:
     - target: {fileID: 1320769219843760273, guid: 9108149b2610790459d0672a7788c571,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1810306549101296171, guid: 9108149b2610790459d0672a7788c571,
         type: 3}
@@ -2587,17 +2587,17 @@ PrefabInstance:
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 41.133
+      value: -39.38
       objectReference: {fileID: 0}
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 40.68
+      value: 0.86
       objectReference: {fileID: 0}
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -60.03
+      value: -6.44
       objectReference: {fileID: 0}
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
@@ -2749,6 +2749,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Inventory: {fileID: 928448379}
   Overlay: {fileID: 1719747931}
+--- !u!114 &723893012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 723893000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aea31fe4005a9a418ad3d7e65827242, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactDistance: 5
 --- !u!1 &814973541
 GameObject:
   m_ObjectHideFlags: 0
@@ -3815,7 +3828,7 @@ PrefabInstance:
     - target: {fileID: 7500550906699181680, guid: c3937ee8c5b3fb3408debd37c3c7f4b2,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7500550906699181684, guid: c3937ee8c5b3fb3408debd37c3c7f4b2,
         type: 3}
