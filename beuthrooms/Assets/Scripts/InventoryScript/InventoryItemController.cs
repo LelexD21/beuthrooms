@@ -15,7 +15,6 @@ public class InventoryItemController : MonoBehaviour
         controller = FindObjectOfType<FirstPersonController>();
         zettel = FindObjectOfType<Zettel>();
     }
-
     void Update()
     {
         
@@ -33,30 +32,21 @@ public class InventoryItemController : MonoBehaviour
     
     public void UseItem()
     {
-        Debug.Log("test");
-        if(item)
+        print("InventoryItemController: UseItem hier");
+        switch(item.itemType)
         {
-            if(item.itemType == Item.ItemType.Zettel)
-            {
+            case Item.ItemType.ClubMath:
+                controller.IncreaseStamina(500);
+                break;
+            case Item.ItemType.Belasto:
+                controller.IncreaseHealth(5);
+                break;
+            case Item.ItemType.Zettel:
                 zettel.ShowPanel(); 
-
-            }
-            else
-            {
-                switch(item.itemType)
-                {
-                    case Item.ItemType.ClubMath:
-                        controller.IncreaseStamina(500);
-                        break;
-                    case Item.ItemType.Belasto:
-                        controller.IncreaseHealth(5);
-                        break;
-                    default:
-                            break;
-                }
-                RemoveItem();
-
-            }
+                break;
+            default:
+                    break;
         }
+            RemoveItem();
     }
 }

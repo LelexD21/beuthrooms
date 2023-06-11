@@ -8,67 +8,115 @@ public class InventoryManager : MonoBehaviour
     public static InventoryManager Instance;
     public List<Item> Items = new List<Item>();
 
-    public Transform ItemContent;
+    public Transform ItemContentRight;
+    public Transform ItemContentLeft;
     public GameObject InventoryItem;
 
-    
-    public InventoryItemController[] InventoryItems;
+    public InventoryItemController[] InventoryItemsRight;
+    public InventoryItemController[] InventoryItemsLeft;
 
     private void Awake()
     {
         Instance = this;
     }
-     void Update()
+
+    void Update()
     {
-        if(Input.GetKeyDown(KeyCode.I)){
-            foreach (Transform child in ItemContent)
+        if (Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Escape))
+        {
+            // Zuerst alle vorhandenen Items in beiden Bereichen löschen
+            foreach (Transform child in ItemContentRight)
             {
                 Destroy(child.gameObject);
             }
+            foreach (Transform child in ItemContentLeft)
+            {
+                Destroy(child.gameObject);
+            }
+
+            // Items aufteilen und entsprechend platzieren
             foreach (var item in Items)
             {
-                GameObject obj = Instantiate(InventoryItem, ItemContent);
-                var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
-                var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
+                if (item.itemType == Item.ItemType.Zettel)
+                {
+                    GameObject obj = Instantiate(InventoryItem, ItemContentRight);
+                    var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
+                    var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
 
-                itemName.text = item.itemName;
-                itemIcon.sprite = item.icon;
+                    itemName.text = item.itemName;
+                    itemIcon.sprite = item.icon;
+                }
+                else
+                {
+                    GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
+                    var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
+                    var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
+
+                    itemName.text = item.itemName;
+                    itemIcon.sprite = item.icon;
+                }
             }
-            print(InventoryItems);
+
             SetInventoryItems();
         }
     }
+
     public void Add(Item item)
     {
         Items.Add(item);
     }
-    
-     public void Remove(Item item)
+
+    public void Remove(Item item)
     {
         Items.Remove(item);
     }
-    
+
     public void SetInventoryItems()
     {
-        InventoryItems = ItemContent.GetComponentsInChildren<InventoryItemController>();
+        InventoryItemsRight = ItemContentRight.GetComponentsInChildren<InventoryItemController>();
+        InventoryItemsLeft = ItemContentLeft.GetComponentsInChildren<InventoryItemController>();
 
-        foreach (var itemController in InventoryItems)
+        foreach (var itemController in InventoryItemsRight)
         {
             itemController.gameObject.SetActive(false);
         }
+
+        foreach (var itemController in InventoryItemsLeft)
+        {
+            itemController.gameObject.SetActive(false);
+        }
+
         for (int i = 0; i < Items.Count; i++)
         {
-            if (i < InventoryItems.Length)
+            if (Items[i].itemType == Item.ItemType.Zettel)
             {
-                InventoryItems[i].gameObject.SetActive(true);
-                InventoryItems[i].AddItem(Items[i]);
+                if (i < InventoryItemsRight.Length)
+                {
+                    InventoryItemsRight[i].gameObject.SetActive(true);
+                    InventoryItemsRight[i].AddItem(Items[i]);
+                }
+                else
+                {
+                    GameObject obj = Instantiate(InventoryItem, ItemContentRight);
+                    var itemController = obj.GetComponent<InventoryItemController>();
+                    itemController.AddItem(Items[i]);
+                    InventoryItemsRight = ItemContentRight.GetComponentsInChildren<InventoryItemController>();
+                }
             }
             else
             {
-                GameObject obj = Instantiate(InventoryItem, ItemContent);
-                var itemController = obj.GetComponent<InventoryItemController>();
-                itemController.AddItem(Items[i]);
-                InventoryItems = ItemContent.GetComponentsInChildren<InventoryItemController>();
+                if (i < InventoryItemsLeft.Length)
+                {
+                    InventoryItemsLeft[i].gameObject.SetActive(true);
+                    InventoryItemsLeft[i].AddItem(Items[i]);
+                }
+                else
+                {
+                    GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
+                    var itemController = obj.GetComponent<InventoryItemController>();
+                    itemController.AddItem(Items[i]);
+                    InventoryItemsLeft = ItemContentLeft.GetComponentsInChildren<InventoryItemController>();
+                }
             }
         }
     }

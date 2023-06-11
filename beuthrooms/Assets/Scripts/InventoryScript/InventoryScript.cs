@@ -14,10 +14,12 @@ public class InventoryScript : MonoBehaviour
     {
         Inventory.gameObject.SetActive(false);
         Overlay.gameObject.SetActive(true);
+        zettel = FindObjectOfType<Zettel>();
+
     }
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.I))
+        if (Input.GetKeyDown(KeyCode.I) )
         {
             if(showInventory == false){
                 Cursor.visible = true; 
@@ -34,7 +36,7 @@ public class InventoryScript : MonoBehaviour
                 Overlay.gameObject.SetActive(true);
                 if(zettel)
                 {
-                    zettel.hidePanel();
+                    zettel.HidePanel(); 
                 }
 
             }
@@ -49,7 +51,7 @@ public class InventoryScript : MonoBehaviour
                 Overlay.gameObject.SetActive(true);
                 if(zettel)
                 {
-                    zettel.hidePanel();
+                    zettel.HidePanel(); 
                 }
             }
         }

@@ -16,13 +16,13 @@ public class Zettel : MonoBehaviour
     void Update()
     {
     }
-    // Zeige das Panel an
     public void ShowPanel()
     {
         panel.SetActive(true);
     }
-    public void hidePanel()
+    public void HidePanel()
     {
         panel.SetActive(false);
+        print("Bin hier");
     }
 }

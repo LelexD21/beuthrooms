@@ -10,10 +10,13 @@ public class ItemPickUp : MonoBehaviour
     public float rotationSpeed = 50f;
 
     private bool isCollectible = false;
+    private bool isRoate = false;
 
     private void Update()
     {
-        transform.Rotate(Vector3.forward * rotationSpeed * Time.deltaTime);
+        if(isRoate){
+            transform.Rotate(Vector3.forward * rotationSpeed * Time.deltaTime);
+        }
     }
     public void Collect()
     {
@@ -25,6 +28,7 @@ public class ItemPickUp : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isCollectible = true;
+            isRoate = true;
         }
     }
     private void OnTriggerExit(Collider other)
@@ -32,6 +36,8 @@ public class ItemPickUp : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isCollectible = false;
+            isRoate = false;
+
         }
     }
     public void OnCollectKeyPressed()
