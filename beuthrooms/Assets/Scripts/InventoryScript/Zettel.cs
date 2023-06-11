@@ -21,4 +21,8 @@ public class Zettel : MonoBehaviour
     {
         panel.SetActive(true);
     }
+    public void hidePanel()
+    {
+        panel.SetActive(false);
+    }
 }

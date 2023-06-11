@@ -10,6 +10,7 @@ public class InventoryManager : MonoBehaviour
 
     public Transform ItemContent;
     public GameObject InventoryItem;
+
     
     public InventoryItemController[] InventoryItems;
 
