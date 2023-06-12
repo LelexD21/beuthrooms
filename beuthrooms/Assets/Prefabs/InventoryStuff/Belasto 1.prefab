@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 6146431061655167526}
   - component: {fileID: 6146431061655167527}
   - component: {fileID: 6146431061655167524}
-  - component: {fileID: 6146431061655167522}
   - component: {fileID: 6146431061655167529}
   - component: {fileID: 1916968953790093101}
+  - component: {fileID: -7253018574857048292}
   m_Layer: 0
   m_Name: Belasto 1
   m_TagString: Untagged
@@ -86,19 +86,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6146431061655167522
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6146431061655167520}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73d537bfbbde34e4e9738d828312a202, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Item: {fileID: 11400000, guid: c99dd97cedc62be41a0dd0dca164d567, type: 2}
 --- !u!114 &6146431061655167529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -127,3 +114,16 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -462981019419857548, guid: 6c47959729ee23341a0d816ca14888e2, type: 3}
+--- !u!114 &-7253018574857048292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6146431061655167520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9ce6db50bc2825479597c7c93b0ef8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  item: {fileID: 11400000, guid: c99dd97cedc62be41a0dd0dca164d567, type: 2}

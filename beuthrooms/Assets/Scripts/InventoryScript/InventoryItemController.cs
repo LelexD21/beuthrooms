@@ -30,23 +30,33 @@ public class InventoryItemController : MonoBehaviour
        item = newItem;
     }
     
-    public void UseItem()
+   public void UseItem()
     {
-        print("InventoryItemController: UseItem hier");
-        switch(item.itemType)
+        Debug.Log(item);
+        if(item)
         {
-            case Item.ItemType.ClubMath:
-                controller.IncreaseStamina(item.value);
-                break;
-            case Item.ItemType.Belasto:
-                controller.IncreaseHealth(item.value);
-                break;
-            case Item.ItemType.Zettel:
+            if(item.itemType == Item.ItemType.Zettel)
+            {
                 zettel.ShowPanel(); 
-                break;
-            default:
-                    break;
+
+            }
+            else
+            {
+                switch(item.itemType)
+                {
+                    case Item.ItemType.ClubMath:
+                        controller.IncreaseStamina(500);
+                        break;
+                    case Item.ItemType.Belasto:
+                        controller.IncreaseHealth(5);
+                        break;
+                    default:
+                            break;
+                }
+                RemoveItem();
+
+            }
         }
-            RemoveItem();
     }
+
 }
