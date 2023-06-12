@@ -13,7 +13,7 @@ public class InventoryManager : MonoBehaviour
     public GameObject InventoryItem;
 
     public InventoryItemController[] InventoryItemsRight;
-    public InventoryItemController[] InventoryItemsLeft;m mn 
+    public InventoryItemController[] InventoryItemsLeft;
 
     private void Awake()
     {
