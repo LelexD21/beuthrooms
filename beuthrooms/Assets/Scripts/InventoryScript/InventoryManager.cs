@@ -2,11 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class InventoryManager : MonoBehaviour
 {
     public static InventoryManager Instance;
     public List<Item> Items = new List<Item>();
+    FirstPersonController controller;
 
     public Transform ItemContentRight;
     public Transform ItemContentLeft;
@@ -21,6 +23,7 @@ public class InventoryManager : MonoBehaviour
     }
     void Start()
     {
+        controller = FindObjectOfType<FirstPersonController>();
         SetInventoryItems();
     }
     void Update()
@@ -39,7 +42,7 @@ public class InventoryManager : MonoBehaviour
             {
                 if (item.itemType == Item.ItemType.Zettel)
                 {
-                    GameObject obj = Instantiate(InventoryItem, ItemContentRight);
+                    GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
                     var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
                     var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
 
@@ -48,7 +51,7 @@ public class InventoryManager : MonoBehaviour
                 }
                 else
                 {
-                    GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
+                    GameObject obj = Instantiate(InventoryItem, ItemContentRight);
                     var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
                     var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
                     itemName.text = item.itemName;
@@ -56,6 +59,26 @@ public class InventoryManager : MonoBehaviour
                 }
             }
             SetInventoryItems();
+        }
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            Item belastoItem = Items.Find(item => item.itemType == Item.ItemType.Belasto);
+            if (belastoItem != null)
+            {
+                controller.IncreaseStamina(500);
+                Remove(belastoItem);
+                SetInventoryItems();
+            }
+        }
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            Item clubMathItem = Items.Find(item => item.itemType == Item.ItemType.ClubMath);
+            if (clubMathItem != null)
+            {
+                controller.IncreaseStamina(500);
+                Remove(clubMathItem);
+                SetInventoryItems();
+            }
         }
     }
 
@@ -73,49 +96,50 @@ public class InventoryManager : MonoBehaviour
     {
         InventoryItemsRight = ItemContentRight.GetComponentsInChildren<InventoryItemController>();
         InventoryItemsLeft = ItemContentLeft.GetComponentsInChildren<InventoryItemController>();
+     // Lösche die aktuellen Items in den Listen
+    foreach (var item in InventoryItemsRight)
+    {
+        Destroy(item.gameObject);
+    }
+    foreach (var item in InventoryItemsLeft)
+    {
+        Destroy(item.gameObject);
+    }
 
-        foreach (var itemController in InventoryItemsRight)
-        {
-            itemController.gameObject.SetActive(false);
-        }
+        // Leere die Listen
+        InventoryItemsRight = new InventoryItemController[0];
+        InventoryItemsLeft = new InventoryItemController[0];
 
-        foreach (var itemController in InventoryItemsLeft)
+        // Sortiere die Items in die entsprechenden Listen
+        foreach (var item in Items)
         {
-            itemController.gameObject.SetActive(false);
-        }
-
-        for (int i = 0; i < Items.Count; i++)
-        {
-            if (Items[i].itemType == Item.ItemType.Zettel)
+            if (item.itemType == Item.ItemType.Zettel)
             {
-                if (i < InventoryItemsRight.Length)
-                {
-                    InventoryItemsRight[i].gameObject.SetActive(true);
-                    InventoryItemsRight[i].AddItem(Items[i]);
-                }
-                else
-                {
-                    GameObject obj = Instantiate(InventoryItem, ItemContentRight);
-                    var itemController = obj.GetComponent<InventoryItemController>();
-                    itemController.AddItem(Items[i]);
-                    InventoryItemsRight = ItemContentRight.GetComponentsInChildren<InventoryItemController>();
-                }
+                GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
+                var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
+                var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
+                itemName.text = item.itemName;
+                itemIcon.sprite = item.icon;
+
+                // Füge das erstellte Item zur Item-Liste hinzu
+                var inventoryItem = obj.GetComponent<InventoryItemController>();
+                Array.Resize(ref InventoryItemsLeft, InventoryItemsLeft.Length + 1);
+                InventoryItemsLeft[InventoryItemsLeft.Length - 1] = inventoryItem;
             }
             else
             {
-                if (i < InventoryItemsLeft.Length)
-                {
-                    InventoryItemsLeft[i].gameObject.SetActive(true);
-                    InventoryItemsLeft[i].AddItem(Items[i]);
-                }
-                else
-                {
-                    GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
-                    var itemController = obj.GetComponent<InventoryItemController>();
-                    itemController.AddItem(Items[i]);
-                    InventoryItemsLeft = ItemContentLeft.GetComponentsInChildren<InventoryItemController>();
-                }
+                GameObject obj = Instantiate(InventoryItem, ItemContentRight);
+                var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
+                var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
+                itemName.text = item.itemName;
+                itemIcon.sprite = item.icon;
+
+                // Füge das erstellte Item zur Item-Liste hinzu
+                var inventoryItem = obj.GetComponent<InventoryItemController>();
+                Array.Resize(ref InventoryItemsRight, InventoryItemsRight.Length + 1);
+                InventoryItemsRight[InventoryItemsRight.Length - 1] = inventoryItem;
             }
         }
     }
 }
+

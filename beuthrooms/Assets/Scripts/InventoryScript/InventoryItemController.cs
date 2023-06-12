@@ -36,10 +36,10 @@ public class InventoryItemController : MonoBehaviour
         switch(item.itemType)
         {
             case Item.ItemType.ClubMath:
-                controller.IncreaseStamina(500);
+                controller.IncreaseStamina(item.value);
                 break;
             case Item.ItemType.Belasto:
-                controller.IncreaseHealth(5);
+                controller.IncreaseHealth(item.value);
                 break;
             case Item.ItemType.Zettel:
                 zettel.ShowPanel(); 
