@@ -13,18 +13,20 @@ public class InventoryManager : MonoBehaviour
     public GameObject InventoryItem;
 
     public InventoryItemController[] InventoryItemsRight;
-    public InventoryItemController[] InventoryItemsLeft;
+    public InventoryItemController[] InventoryItemsLeft;m mn 
 
     private void Awake()
     {
         Instance = this;
     }
-
+    void Start()
+    {
+        SetInventoryItems();
+    }
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Escape))
         {
-            // Zuerst alle vorhandenen Items in beiden Bereichen löschen
             foreach (Transform child in ItemContentRight)
             {
                 Destroy(child.gameObject);
@@ -33,8 +35,6 @@ public class InventoryManager : MonoBehaviour
             {
                 Destroy(child.gameObject);
             }
-
-            // Items aufteilen und entsprechend platzieren
             foreach (var item in Items)
             {
                 if (item.itemType == Item.ItemType.Zettel)
@@ -51,12 +51,10 @@ public class InventoryManager : MonoBehaviour
                     GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
                     var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
                     var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
-
                     itemName.text = item.itemName;
                     itemIcon.sprite = item.icon;
                 }
             }
-
             SetInventoryItems();
         }
     }
