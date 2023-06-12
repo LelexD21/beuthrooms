@@ -2647,7 +2647,7 @@ PrefabInstance:
     - target: {fileID: 2944208492150797817, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: maxStamina
-      value: 5
+      value: 10000
       objectReference: {fileID: 0}
     - target: {fileID: 2944208492150797817, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
