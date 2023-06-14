@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class DoorinteractScript : MonoBehaviour
 {
-    public float interactDistance = 5f;
+    public float interactDistance = 10f;
     // Start is called before the first frame update
     void Start()
     {
@@ -22,7 +22,7 @@ public class DoorinteractScript : MonoBehaviour
             {
                 if(hit.collider.CompareTag("Door"))
                 {
-                    DoorScript doorScript = hit.collider.transform.parent.GetComponent<DoorScript>();
+                    DoorScript doorScript = hit.collider.transform.GetComponent<DoorScript>();
                     if(doorScript == null) return;
                     if(KeyInventory.keys[doorScript.index] == true)
                     {
@@ -31,7 +31,7 @@ public class DoorinteractScript : MonoBehaviour
                 }
                 else if(hit.collider.CompareTag("Key"))
                 {
-                    KeyInventory.keys[hit.collider.GetComponent<Key>().index]= true;
+                    KeyInventory.keys[hit.collider.GetComponent<Key>().index] = true;
                     Destroy(hit.collider.gameObject);
                 }
                
