@@ -14,6 +14,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/DeathScreen.unity
     guid: 6bc9b83b3214da44bbd3987b7382200f
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: c5c4293976fd6f640be97f39a07cd561
+  - enabled: 1
+    path: Assets/Scenes/3.Stock.unity
+    guid: 82cb110d97a204353a6c24a8590da674
+  - enabled: 1
+    path: Assets/Scenes/Main.unity
+    guid: 2eb920d6d5b3e63469d6ddf646ea59ec
+  - enabled: 1
+    path: Assets/Scenes/Options.unity
+    guid: 5a55c0a86a064d540bc494b7285b6de5
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 9e7be553448fa2546aea5752021cbcf7,
       type: 2}
