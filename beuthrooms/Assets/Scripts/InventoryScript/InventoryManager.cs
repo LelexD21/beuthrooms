@@ -2,18 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class InventoryManager : MonoBehaviour
 {
     public static InventoryManager Instance;
     public List<Item> Items = new List<Item>();
-
     public Transform ItemContentRight;
     public Transform ItemContentLeft;
     public GameObject InventoryItem;
-
     public InventoryItemController[] InventoryItemsRight;
     public InventoryItemController[] InventoryItemsLeft;
+    FirstPersonController controller;
 
     private void Awake()
     {
@@ -21,6 +21,7 @@ public class InventoryManager : MonoBehaviour
     }
     void Start()
     {
+        controller = FindObjectOfType<FirstPersonController>();
         SetInventoryItems();
     }
     void Update()
@@ -57,18 +58,33 @@ public class InventoryManager : MonoBehaviour
             }
             SetInventoryItems();
         }
+        if(Input.GetKeyDown(KeyCode.Q))
+        {
+            Item belastoItem = Items.Find(item => item.itemType == Item.ItemType.Belasto);
+            if (belastoItem != null)
+            {
+                controller.IncreaseHealth(belastoItem.value);
+                Remove(belastoItem);
+            }
+        }
+        if(Input.GetKeyDown(KeyCode.R))
+        {
+            Item clubMathItem = Items.Find(item => item.itemType == Item.ItemType.ClubMath);
+            if (clubMathItem != null)
+            {
+                controller.IncreaseStamina(clubMathItem.value);
+                Remove(clubMathItem);
+            }
+        }
     }
-
     public void Add(Item item)
     {
         Items.Add(item);
     }
-
     public void Remove(Item item)
     {
         Items.Remove(item);
     }
-
     public void SetInventoryItems()
     {
         InventoryItemsRight = ItemContentRight.GetComponentsInChildren<InventoryItemController>();
