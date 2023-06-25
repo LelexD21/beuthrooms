@@ -9,17 +9,31 @@ public class Zettel : MonoBehaviour
     {
         
     }
-
     void Update()
     {
     }
-    public void ShowPanel()
+    public void ShowPanel( int itemID)
     {
-        panel.SetActive(true);
+        switch(itemID)
+                {
+                    case 2:
+                        print("Geht 2");
+                        panel.SetActive(true);
+                        break;
+                    case 3:
+                        print("Geht 3");
+                        panel.SetActive(true);
+                        break;
+                    case 4:
+                        print("Geht 4");
+                        panel.SetActive(true);
+                        break;   
+                    default:
+                            break;
+                }
     }
     public void HidePanel()
     {
         panel.SetActive(false);
-        print("Bin hier");
     }
 }
