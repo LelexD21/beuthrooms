@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 0}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 563.157, g: 563.723, b: 565.2719, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2722,7 +2722,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &617737378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3046,6 +3046,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Inventory: {fileID: 928448379}
   Overlay: {fileID: 1719747931}
+--- !u!114 &723893008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 723893000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aea31fe4005a9a418ad3d7e65827242, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactDistance: 10
 --- !u!1 &814973541
 GameObject:
   m_ObjectHideFlags: 0
@@ -4112,7 +4125,7 @@ PrefabInstance:
     - target: {fileID: 7500550906699181680, guid: c3937ee8c5b3fb3408debd37c3c7f4b2,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7500550906699181684, guid: c3937ee8c5b3fb3408debd37c3c7f4b2,
         type: 3}
@@ -5666,7 +5679,7 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1689002.8
+  m_Intensity: 1689002.9
   m_Range: 80
   m_SpotAngle: 40
   m_InnerSpotAngle: 4
@@ -6005,7 +6018,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1731813879
 Transform:
   m_ObjectHideFlags: 0
@@ -7095,7 +7108,7 @@ PrefabInstance:
     - target: {fileID: 8945313785117569100, guid: c034fa3ccd218d148810ae5790ef3fd3,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c034fa3ccd218d148810ae5790ef3fd3, type: 3}

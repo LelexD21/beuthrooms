@@ -7,6 +7,8 @@ TagManager:
   - CinemachineTarget
   - SoundController
   - Monster
+  - Door
+  - Key
   layers:
   - Default
   - TransparentFX
