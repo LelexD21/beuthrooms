@@ -1,12 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class Zettel : MonoBehaviour
 {
     public GameObject panel; 
-    public GameObject text;
-    
+    public GameObject text; 
+
     void Start()
     {
         
@@ -16,16 +17,19 @@ public class Zettel : MonoBehaviour
     }
     public void ShowPanel(int itemID)
     {
-        //TextMeshProUGUI newText = text.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI textMeshPro = text.GetComponent<TextMeshProUGUI>();
         switch(itemID)
                 {
                     case 2:
+                        textMeshPro.text = "Hallo EINS";
                         panel.SetActive(true);
                         break;
                     case 3:
+                        textMeshPro.text = "Hallo ZWEI";
                         panel.SetActive(true);
                         break;
                     case 4:
+                        textMeshPro.text = "Hallo DREI";
                         panel.SetActive(true);
                         break;   
                     default:
