@@ -20152,7 +20152,7 @@ PrefabInstance:
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.7
+      value: -17.34
       objectReference: {fileID: 0}
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
@@ -20162,7 +20162,7 @@ PrefabInstance:
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.76
+      value: 72.07
       objectReference: {fileID: 0}
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
@@ -20719,6 +20719,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerTarget: {fileID: 723892999}
   range: 10
+  damage: 30
   audioManager: {fileID: 2142505269}
 --- !u!1 &1209522222 stripped
 GameObject:
@@ -20921,6 +20922,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerTarget: {fileID: 0}
   range: 0
+  damage: 30
   audioManager: {fileID: 0}
 --- !u!1 &1650611743
 GameObject:
@@ -20957,7 +20959,7 @@ MonoBehaviour:
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
-    m_Bits: 566
+    m_Bits: 630
   m_UseGeometry: 0
   m_DefaultArea: 0
   m_IgnoreNavMeshAgent: 1
@@ -20967,7 +20969,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_BuildHeightMesh: 0
-  m_NavMeshData: {fileID: 23800000, guid: c5abd00658768a443ae992f3615817fc, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: eeb543b1b04f36a4e9c01ccc40439ab2, type: 2}
 --- !u!4 &1650611745
 Transform:
   m_ObjectHideFlags: 0

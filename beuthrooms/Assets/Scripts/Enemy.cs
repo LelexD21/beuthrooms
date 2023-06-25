@@ -32,6 +32,8 @@ public class Enemy : MonoBehaviour
         Patrolling();
         audioManager.StopChasing();
       }
+
+       enemy.nextPosition = transform.position;
     }
 
     public void Verfolging(){
