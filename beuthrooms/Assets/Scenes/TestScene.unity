@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.65330315, g: 1.2417793, b: 2.7351952, a: 1}
+  m_IndirectSpecularColor: {r: 262.3369, g: 325.0498, b: 430.21924, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -797,7 +797,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 8
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -3338,47 +3338,47 @@ PrefabInstance:
     - target: {fileID: 5634008339524035138, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.000025818186
+      value: 0.000025970665
       objectReference: {fileID: 0}
     - target: {fileID: 5634008339524035138, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0020699843
+      value: 0.0020699834
       objectReference: {fileID: 0}
     - target: {fileID: 5634008339524035138, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.000224699
+      value: -0.00022454641
       objectReference: {fileID: 0}
     - target: {fileID: 5634008339773359427, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.000014281476
+      value: 0.0000140798
       objectReference: {fileID: 0}
     - target: {fileID: 5634008339773359427, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0074867764
+      value: 0.0074867737
       objectReference: {fileID: 0}
     - target: {fileID: 5634008339773359427, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.00003544007
+      value: 0.000035754834
       objectReference: {fileID: 0}
     - target: {fileID: 5634008340137256364, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.000014682468
+      value: 0.000014582433
       objectReference: {fileID: 0}
     - target: {fileID: 5634008340137256364, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.007486778
+      value: 0.0074867755
       objectReference: {fileID: 0}
     - target: {fileID: 5634008340137256364, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.000035268455
+      value: 0.0000355784
       objectReference: {fileID: 0}
     - target: {fileID: 5706807236332300389, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
