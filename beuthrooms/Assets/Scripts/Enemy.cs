@@ -30,14 +30,36 @@ public class Enemy : MonoBehaviour
     }
 
     public void Patrolling(){
-        if(enemy.remainingDistance <= enemy.stoppingDistance){
+        Vector3 randomDirection = Random.insideUnitSphere * range;
+        randomDirection += transform.position;
+        NavMeshHit hit;
+
+        if (NavMesh.SamplePosition(randomDirection, out hit, range, NavMesh.AllAreas))
+        {
+            NavMeshPath path = new NavMeshPath();
+            enemy.CalculatePath(hit.position, path);
+
+            if (path.status == NavMeshPathStatus.PathComplete)
+            {
+                enemy.SetDestination(hit.position);
+            }
+            else
+            {
+                Invoke("Patrolling", 0.5f); // Versuche erneut, eine gültige Position zu finden
+            }
+        }
+        else
+        {
+            Invoke("Patrolling", 0.5f); // Versuche erneut, eine gültige Position zu finden
+        }
+        /*if(enemy.remainingDistance <= enemy.stoppingDistance){
             Vector3 randomDirection = Random.insideUnitSphere * range;
             randomDirection += transform.position;
             NavMeshHit hit;
             NavMesh.SamplePosition(randomDirection, out hit, range, NavMesh.AllAreas);
 
             enemy.SetDestination(hit.position);
-        }
+        }*/
     }
 
     private bool IsPlayerVisible(){
