@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 262.3369, g: 325.0498, b: 430.21924, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2587,17 +2587,17 @@ PrefabInstance:
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 78.24
+      value: 39.527
       objectReference: {fileID: 0}
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 20.91
+      value: 42.414
       objectReference: {fileID: 0}
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -14.04
+      value: -60.051
       objectReference: {fileID: 0}
     - target: {fileID: 2944208492150797796, guid: f7067f3834abf4945ab75bd0744a76e8,
         type: 3}

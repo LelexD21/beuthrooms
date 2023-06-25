@@ -38,7 +38,6 @@ public class InventoryItemController : MonoBehaviour
             if(item.itemType == Item.ItemType.Zettel)
             {
                 zettel.ShowPanel(); 
-
             }
             else
             {
