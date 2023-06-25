@@ -198,32 +198,32 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Peeled white paint wall texture seamless.002
-    second: {fileID: 2100000, guid: d2c270977986f4b9c9030959b3105707, type: 2}
+    second: {fileID: 2100000, guid: 0214400dda0a547ea803564ff5cbcb25, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Peeled white paint wall texture seamless.003
-    second: {fileID: 2100000, guid: e0ca5f186cd9145af9f3fb9d433e7d3e, type: 2}
+    second: {fileID: 2100000, guid: 0214400dda0a547ea803564ff5cbcb25, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Peeled white paint wall texture seamless.004
-    second: {fileID: 2100000, guid: a84a233631d084278a10a68476cb3daa, type: 2}
+    second: {fileID: 2100000, guid: 0214400dda0a547ea803564ff5cbcb25, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Peeled white paint wall texture seamless.005
-    second: {fileID: 2100000, guid: bfba8f043c4554c90b664e9ad86fc55b, type: 2}
+    second: {fileID: 2100000, guid: 0214400dda0a547ea803564ff5cbcb25, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Peeled white paint wall texture seamless.006
-    second: {fileID: 2100000, guid: d79f27898740446f6add5a429ffc2ee2, type: 2}
+    second: {fileID: 2100000, guid: 0214400dda0a547ea803564ff5cbcb25, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Peeled white paint wall texture seamless.007
-    second: {fileID: 2100000, guid: d26de1644cacf4453b7b1d762812128d, type: 2}
+    second: {fileID: 2100000, guid: 0214400dda0a547ea803564ff5cbcb25, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -346,7 +346,7 @@ ModelImporter:
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
   referencedClips: []
-  importAnimation: 1
+  importAnimation: 0
   humanDescription:
     serializedVersion: 3
     human: []
@@ -361,11 +361,11 @@ ModelImporter:
     globalScale: 1
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 0
+    hasExtraRoot: 1
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 2
+  animationType: 0
   humanoidOversampling: 1
   avatarSetup: 0
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1

@@ -1,6 +1,7 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class FirstPersonController : MonoBehaviour 
 {
@@ -36,14 +37,19 @@ public class FirstPersonController : MonoBehaviour
     [Header("sneakCamera")]
     public float crouchYScale = 0.5f;
     public float startYScale;
-
-    [Header("Inventory")]
-    [SerializeField] private GameObject inv;
-    private bool invOpen = false;
     
     [Header("Sound")]
     public bool isMoving;
     public AudioManager audioManager;
+
+     [Header("UI")]
+    public BarManager barManager;
+     [SerializeField] private float staminaDecreaseRate = 0.1f;
+    private bool isSprinting = false;
+
+    [Header("sonstiges")]
+    private Collectible currentCollectible;
+    private ItemPickUp currentPickUp;
 
     private void Awake()
     {
@@ -71,12 +77,6 @@ public class FirstPersonController : MonoBehaviour
         GroundCheck();
         Movement();
 
-        if(Input.GetKeyUp(invKey)) 
-        {
-            invOpen = !invOpen;
-            inv.SetActive(invOpen);
-        }
-
     isMoving = (horiInput != 0 || vertInput != 0);
 
     if (isMoving)
@@ -89,6 +89,20 @@ public class FirstPersonController : MonoBehaviour
         {
             audioManager.PlayFootstepSound();
         }
+
+        if (Input.GetKeyDown(interactionKey))
+        {
+            if (currentCollectible != null)
+            {
+                currentCollectible.OnCollectKeyPressed();
+                currentCollectible = null;
+            }
+            if (currentPickUp != null)
+            {
+                 currentPickUp.OnCollectKeyPressed();
+                currentPickUp = null;
+            }
+        }
     }
     else
     {
@@ -100,12 +114,10 @@ public class FirstPersonController : MonoBehaviour
         audioManager.StopFootstepSound();
     }
 }
-
     private void FixedUpdate()
     {
         
     }
-
     private void LateUpdate()
     {
         
@@ -137,7 +149,6 @@ public class FirstPersonController : MonoBehaviour
             if (stamina > 0.0f)
             {
                 controller.Move(move * sprintSpeed * Time.deltaTime);
-                
             }
             else
             {
@@ -147,6 +158,9 @@ public class FirstPersonController : MonoBehaviour
 
             velocity.y += gravity * Time.deltaTime;
             controller.Move(velocity * Time.deltaTime);
+
+            // Stamina in der UI aktualisieren
+            barManager.LoseStamina(1.0f * Time.deltaTime);
         }
         else if (Input.GetKey(sneakKey))
         {
@@ -156,6 +170,7 @@ public class FirstPersonController : MonoBehaviour
             //sneak
             transform.localScale= new Vector3(transform.localScale.x , crouchYScale , transform.localScale.z);
             rb.AddForce(Vector3.down * 5f, ForceMode.Impulse);
+            barManager.LoseStamina(0.0f * Time.deltaTime);
         }
         else
         {
@@ -170,10 +185,51 @@ public class FirstPersonController : MonoBehaviour
             
             velocity.y += gravity * Time.deltaTime;
             controller.Move(velocity * Time.deltaTime);
+
+            // Stamina in der UI aktualisieren
+            barManager.FillStamina(3.0f * Time.deltaTime);
+
+            // Stamina-Wert begrenzen
+            stamina = Mathf.Clamp(stamina, 0.0f, maxStamina);
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        Collectible collectible = other.GetComponent<Collectible>();
+        if (collectible != null)
+        {
+            currentCollectible = collectible;
+        }
+
+        ItemPickUp pickups = other.GetComponent<ItemPickUp>();
+        if (pickups != null)
+        {
+            currentPickUp = pickups;
         }
     }
 
+    private void OnTriggerExit(Collider other)
+    {
+        Collectible collectible = other.GetComponent<Collectible>();
+        if (collectible != null && collectible == currentCollectible)
+        {
+            currentCollectible = null;
+        }
+         ItemPickUp pickups = other.GetComponent<ItemPickUp>();
+        if (pickups != null && pickups == currentPickUp)
+        {
+            currentPickUp = null;
+        }
+    }
     private void Interaction() {
         
+    }
+
+    public void IncreaseStamina(int value){
+        stamina+= value;
+        barManager.FillStamina(10.0f * Time.deltaTime);
+    }
+    public void IncreaseHealth(int value){
+        //hp  +=value;
     }
 }

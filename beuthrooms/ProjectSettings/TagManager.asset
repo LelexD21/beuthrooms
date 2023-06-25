@@ -6,11 +6,12 @@ TagManager:
   tags:
   - CinemachineTarget
   - SoundController
+  - Monster
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - UI
   - Water
   - UI
   - 

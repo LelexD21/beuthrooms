@@ -14,9 +14,7 @@ public class FirstPersonCamera : MonoBehaviour
     {
         //Camera Movement
         Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
-        sensi = 3000f; 
+        Cursor.visible = false; 
     }
 
     private void Update()

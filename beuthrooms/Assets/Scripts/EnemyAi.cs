@@ -12,6 +12,12 @@ public class EnemyAi : MonoBehaviour
     private Transform player;
     private Vector3 randomDestination;
     private bool isMoving;
+    private Rigidbody monsterRigidbody;
+
+    public int damage = 30;
+
+
+ 
 
     //Audio
     public AudioManager audioManager;
@@ -21,7 +27,6 @@ public class EnemyAi : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //SpawnRandomly();
         player = GameObject.FindGameObjectWithTag("Player").transform;
         randomDestination = transform.position;
         //audioManager = GameObject.Find("SoundController").GetComponent<AudioManager>(); 
@@ -90,13 +95,14 @@ public class EnemyAi : MonoBehaviour
             }
         }
     }
+    
     private Vector3 GetRandomDestination()
     {
         //Bereich indem sich das Monster bewegt
-        float minX = -100f;
+        float minX = 100f;
         float maxX = 100f;
-        float minY = -1e0f;
-        float maxY = 100f;
+        float minY = 0f;
+        float maxY = 0f;
 
         float randomX = Random.Range(minX, maxX);
         float randomY = Random.Range(minY, maxY);
@@ -105,14 +111,16 @@ public class EnemyAi : MonoBehaviour
         return randomDestination;
     }
 
-    private void SpawnRandomly(){
-        float spawnminX = -100f;
-        float spawnmaxX = 100f;
-        float spawnminY = -1e0f;
-        float spawnmaxY = 100f;
-
-        float randomSpawnX = Random.Range(spawnminX, spawnmaxX);
-        float randomSpawnY = Random.Range(spawnminY, spawnmaxY);
+   private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            BarManager playerBar = collision.gameObject.GetComponent<BarManager>();
+            if (player != null)
+            {
+                 playerBar.TakeDamage(damage);
+            }
+        }
     }
 }
 
