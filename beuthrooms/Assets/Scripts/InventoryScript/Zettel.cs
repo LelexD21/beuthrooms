@@ -4,15 +4,12 @@ using UnityEngine;
 
 public class Zettel : MonoBehaviour
 {
-    public GameObject panel; // Referenz auf das Panel
-
-    // Start is called before the first frame update
+    public GameObject panel; 
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
     }
