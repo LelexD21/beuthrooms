@@ -12,10 +12,10 @@ GameObject:
   - component: {fileID: 4736202014690070552}
   - component: {fileID: 7376520063845115090}
   - component: {fileID: 1093962859636591991}
-  - component: {fileID: 4519307881351671043}
   - component: {fileID: 1839858800616647719}
+  - component: {fileID: -1850241401976743185}
   m_Layer: 0
-  m_Name: paperNew
+  m_Name: Zettel3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -100,19 +100,6 @@ CapsuleCollider:
   m_Height: 0.02
   m_Direction: 1
   m_Center: {x: 0.000000014897294, y: 8.4349715e-13, z: 0.00025953937}
---- !u!114 &4519307881351671043
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9033752023851861255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73d537bfbbde34e4e9738d828312a202, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Item: {fileID: 11400000, guid: d97ca29f15dd47b4cac64b4a68d0f935, type: 2}
 --- !u!114 &1839858800616647719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125,5 +112,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a39d44c481e990b49a32bb74103e6f3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Item: {fileID: 11400000, guid: d97ca29f15dd47b4cac64b4a68d0f935, type: 2}
+  Item: {fileID: 11400000, guid: cf223a5488ca34f42809ae859decc8a1, type: 2}
   rotationSpeed: 50
+--- !u!114 &-1850241401976743185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9033752023851861255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9ce6db50bc2825479597c7c93b0ef8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  item: {fileID: 11400000, guid: cf223a5488ca34f42809ae859decc8a1, type: 2}

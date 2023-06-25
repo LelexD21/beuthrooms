@@ -95,12 +95,10 @@ public class FirstPersonController : MonoBehaviour
             if (currentCollectible != null)
             {
                 currentCollectible.OnCollectKeyPressed();
-                currentCollectible = null;
             }
             if (currentPickUp != null)
             {
-                 currentPickUp.OnCollectKeyPressed();
-                currentPickUp = null;
+                currentPickUp.OnCollectKeyPressed();
             }
         }
     }

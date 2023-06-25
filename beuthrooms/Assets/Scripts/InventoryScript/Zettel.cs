@@ -4,21 +4,36 @@ using UnityEngine;
 
 public class Zettel : MonoBehaviour
 {
-    public GameObject panel; // Referenz auf das Panel
-
-    // Start is called before the first frame update
+    public GameObject panel; 
+    public GameObject text;
+    
     void Start()
     {
         
     }
-
-    // Update is called once per frame
     void Update()
     {
     }
-    // Zeige das Panel an
-    public void ShowPanel()
+    public void ShowPanel(int itemID)
     {
-        panel.SetActive(true);
+        //TextMeshProUGUI newText = text.GetComponent<TextMeshProUGUI>();
+        switch(itemID)
+                {
+                    case 2:
+                        panel.SetActive(true);
+                        break;
+                    case 3:
+                        panel.SetActive(true);
+                        break;
+                    case 4:
+                        panel.SetActive(true);
+                        break;   
+                    default:
+                            break;
+                }
+    }
+    public void HidePanel()
+    {
+        panel.SetActive(false);
     }
 }
