@@ -37,8 +37,6 @@ public class InventoryItemController : MonoBehaviour
         {
             if(item.itemType == Item.ItemType.Zettel)
             {
-                 print("Hallo ID hier");
-                 print(item.id);
                  zettel.ShowPanel(item.id); 
             }
             else
