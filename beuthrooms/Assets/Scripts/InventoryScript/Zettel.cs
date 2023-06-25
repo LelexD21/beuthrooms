@@ -5,6 +5,8 @@ using UnityEngine;
 public class Zettel : MonoBehaviour
 {
     public GameObject panel; 
+    public GameObject text;
+    
     void Start()
     {
         
@@ -12,8 +14,9 @@ public class Zettel : MonoBehaviour
     void Update()
     {
     }
-    public void ShowPanel( int itemID)
+    public void ShowPanel(int itemID)
     {
+        //TextMeshProUGUI newText = text.GetComponent<TextMeshProUGUI>();
         switch(itemID)
                 {
                     case 2:
