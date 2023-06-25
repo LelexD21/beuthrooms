@@ -10,16 +10,17 @@ public class DoorScript : MonoBehaviour
     public float doorCloseAngle = 0f;
     public float smooth = 2f;
 
+    public AudioManager audioManager;
+
     // Start is called before the first frame update
     void Start()
     {
-        
+        audioManager = GetComponent<AudioManager>();
     }
 
     public void ChangeDoorState()
     {
         open = !open;
-        //GetComponent<AudioSource>().Play ();
     }
 
     // Update is called once per frame

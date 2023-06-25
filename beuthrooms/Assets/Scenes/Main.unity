@@ -1544,6 +1544,8 @@ MonoBehaviour:
   playerdetected: {fileID: 0}
   ambienteSound: {fileID: 0}
   footsteps: {fileID: 0}
+  dooropen: {fileID: 0}
+  doorclosed: {fileID: 0}
 --- !u!136 &456351926
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -3863,7 +3865,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1731813879
 Transform:
   m_ObjectHideFlags: 0

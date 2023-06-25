@@ -7,6 +7,8 @@ public class AudioManager : MonoBehaviour
     public AudioSource playerdetected;
     public AudioSource ambienteSound;
     public AudioSource footsteps;
+    public AudioSource dooropen;
+    public AudioSource doorclosed;
     private bool isChasing;
     private bool isMoving;
     private bool isSneaking;
@@ -70,5 +72,12 @@ public class AudioManager : MonoBehaviour
     {
         PlayFootstepSound();
         footsteps.pitch = 1.5f;
+    }
+
+    public void PlayDoorOpenSound(){
+        dooropen.Play();
+    }
+    public void PlayDoorClosedSound(){
+        doorclosed.Play();
     }
 }
