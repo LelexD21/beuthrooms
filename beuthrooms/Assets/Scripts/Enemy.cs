@@ -8,10 +8,17 @@ public class Enemy : MonoBehaviour
     private NavMeshAgent enemy;
     public Transform PlayerTarget;
     public float range = 10.0f;
+    public int damage = 30;
+    private Transform player;
+
+    //Audio
+    public AudioManager audioManager;
 
     void Start()
     {
+       player = GameObject.FindGameObjectWithTag("Player").transform;
        enemy = GetComponent<NavMeshAgent>(); 
+       audioManager = GetComponent<AudioManager>();
     }
 
     // Update is called once per frame
@@ -19,9 +26,11 @@ public class Enemy : MonoBehaviour
     {
       if(IsPlayerVisible()){
         Verfolging();
+        audioManager.StartChasing();
       }  
       else {
         Patrolling();
+        audioManager.StopChasing();
       }
     }
 
@@ -65,5 +74,17 @@ public class Enemy : MonoBehaviour
     private bool IsPlayerVisible(){
         float distanceToPlayer = Vector3.Distance(transform.position, PlayerTarget.position);
         return distanceToPlayer <= range;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            BarManager playerBar = collision.gameObject.GetComponent<BarManager>();
+            if (player != null)
+            {
+                 playerBar.TakeDamage(damage);
+            }
+        }
     }
 }
