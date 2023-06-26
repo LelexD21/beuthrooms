@@ -37,10 +37,6 @@ public class FirstPersonController : MonoBehaviour
     [Header("sneakCamera")]
     public float crouchYScale = 0.5f;
     public float startYScale;
-
-    [Header("Inventory")]
-    [SerializeField] private GameObject inv;
-    private bool invOpen = false;
     
     [Header("Sound")]
     public bool isMoving;
@@ -53,9 +49,8 @@ public class FirstPersonController : MonoBehaviour
 
     [Header("sonstiges")]
     private Collectible currentCollectible;
+    private ItemPickUp currentPickUp;
 
-
-    [SerializeField] private TutorialQuests tutorialQuest;
     private void Awake()
     {
         if (CinemachineCameraTarget == null)
@@ -82,13 +77,6 @@ public class FirstPersonController : MonoBehaviour
         GroundCheck();
         Movement();
 
-        if(Input.GetKeyUp(invKey)) 
-        {
-            invOpen = !invOpen;
-            inv.SetActive(invOpen);
-        }
-        TutorialQuest();
-
     isMoving = (horiInput != 0 || vertInput != 0);
 
     if (isMoving)
@@ -107,7 +95,10 @@ public class FirstPersonController : MonoBehaviour
             if (currentCollectible != null)
             {
                 currentCollectible.OnCollectKeyPressed();
-                currentCollectible = null;
+            }
+            if (currentPickUp != null)
+            {
+                currentPickUp.OnCollectKeyPressed();
             }
         }
     }
@@ -121,12 +112,10 @@ public class FirstPersonController : MonoBehaviour
         audioManager.StopFootstepSound();
     }
 }
-
     private void FixedUpdate()
     {
         
     }
-
     private void LateUpdate()
     {
         
@@ -209,6 +198,12 @@ public class FirstPersonController : MonoBehaviour
         {
             currentCollectible = collectible;
         }
+
+        ItemPickUp pickups = other.GetComponent<ItemPickUp>();
+        if (pickups != null)
+        {
+            currentPickUp = pickups;
+        }
     }
 
     private void OnTriggerExit(Collider other)
@@ -218,20 +213,21 @@ public class FirstPersonController : MonoBehaviour
         {
             currentCollectible = null;
         }
+         ItemPickUp pickups = other.GetComponent<ItemPickUp>();
+        if (pickups != null && pickups == currentPickUp)
+        {
+            currentPickUp = null;
+        }
     }
     private void Interaction() {
         
     }
 
-    private void TutorialQuest()
-    {
-        if (tutorialQuest.isActive)
-        {
-            tutorialQuest.goal.WASD_Controls();
-            if (tutorialQuest.goal.isReached())
-            {
-                tutorialQuest.Complete();
-            }
-        }
+    public void IncreaseStamina(int value){
+        stamina+= value;
+        barManager.FillStamina(10.0f * Time.deltaTime);
+    }
+    public void IncreaseHealth(int value){
+        //hp  +=value;
     }
 }

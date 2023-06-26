@@ -7,14 +7,17 @@ TagManager:
   - CinemachineTarget
   - SoundController
   - Monster
+  - Door
+  - Key
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - UI
   - Water
   - UI
   - Obstacle
+  - Map
   - 
   - Character
   - Ground
