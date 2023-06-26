@@ -8,18 +8,20 @@ public class DoorinteractScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+    Debug.Log("DoorInteractScript.cs - Start");
     }
 
     // Update is called once per frame
     void Update()
+    
     {
+
         if (Input.GetKeyDown(KeyCode.E))
         {
+            Debug.Log("DoorInteractScript.cs - (Input.GetKeyDown(KeyCode.E)");
             Ray ray = new Ray(transform.position, transform.forward);
             RaycastHit hit;
-            if(Physics.Raycast(ray, out hit, interactDistance))
-            {
+            if(Physics.Raycast(ray, out hit, interactDistance)){
                 if(hit.collider.CompareTag("Door"))
                 {
                     DoorScript doorScript = hit.collider.transform.GetComponent<DoorScript>();
