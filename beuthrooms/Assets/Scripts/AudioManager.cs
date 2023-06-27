@@ -12,10 +12,18 @@ public class AudioManager : MonoBehaviour
     private bool isChasing;
     private bool isMoving;
     private bool isSneaking;
+
+    //enemy Sounds
+    //public AudioClip[] enemySounds;
+    //public float interval = 2f;
+    //public int numRepetitions = 10;
+   // private AudioSource audioSource;
+
     // Start is called before the first frame update
     void Start()
     {
-        
+        //audioSource = GetComponent<AudioSource>();
+        //InvokeRepeating("PlayRandomSound", 0f, interval);
     }
 
     // Update is called once per frame
@@ -80,4 +88,23 @@ public class AudioManager : MonoBehaviour
     public void PlayDoorClosedSound(){
         doorclosed.Play();
     }
+
+   /* private void PlayRandomSound()
+    {
+        if (enemySounds.Length == 0)
+            return;
+
+        int randomIndex = Random.Range(0, enemySounds.Length);
+        AudioClip randomSound = enemySounds[randomIndex];
+
+        if (randomSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(randomSound);
+        }
+        else
+        {
+            Debug.LogWarning("AudioClip or AudioSource is null.");
+        }
+    }*/
 }
+
