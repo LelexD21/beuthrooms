@@ -15,7 +15,6 @@ public class InventoryItemController : MonoBehaviour
         controller = FindObjectOfType<FirstPersonController>();
         zettel = FindObjectOfType<Zettel>();
     }
-
     void Update()
     {
         
@@ -31,15 +30,14 @@ public class InventoryItemController : MonoBehaviour
        item = newItem;
     }
     
-    public void UseItem()
+   public void UseItem()
     {
-        Debug.Log("test");
+        Debug.Log(item);
         if(item)
         {
             if(item.itemType == Item.ItemType.Zettel)
             {
-                zettel.ShowPanel(); 
-
+                 zettel.ShowPanel(item.id); 
             }
             else
             {
@@ -59,4 +57,5 @@ public class InventoryItemController : MonoBehaviour
             }
         }
     }
+
 }

@@ -103,12 +103,12 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: COPPER_USED.002
-    second: {fileID: 2100000, guid: 6c5f993778d6245bfba814a656bd5fe0, type: 2}
+    second: {fileID: 2100000, guid: 022e4cbf3f59947dfa93e7ba5e626f81, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Dark iron.001
-    second: {fileID: 2100000, guid: f208aa65c746a420ab3d97864c1f0034, type: 2}
+    second: {fileID: 2100000, guid: 022e4cbf3f59947dfa93e7ba5e626f81, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -158,72 +158,72 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_metal
-    second: {fileID: 2100000, guid: bcdc6ae976d9d4876bf72c108f084c1c, type: 2}
+    second: {fileID: 2100000, guid: df58b9e3b46524a4db0028cfb978aab5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_metal.001
-    second: {fileID: 2100000, guid: bcdc6ae976d9d4876bf72c108f084c1c, type: 2}
+    second: {fileID: 2100000, guid: df58b9e3b46524a4db0028cfb978aab5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_metal.002
-    second: {fileID: 2100000, guid: bcdc6ae976d9d4876bf72c108f084c1c, type: 2}
+    second: {fileID: 2100000, guid: df58b9e3b46524a4db0028cfb978aab5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_metal.003
-    second: {fileID: 2100000, guid: bcdc6ae976d9d4876bf72c108f084c1c, type: 2}
+    second: {fileID: 2100000, guid: df58b9e3b46524a4db0028cfb978aab5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_metal.004
-    second: {fileID: 2100000, guid: bcdc6ae976d9d4876bf72c108f084c1c, type: 2}
+    second: {fileID: 2100000, guid: df58b9e3b46524a4db0028cfb978aab5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_metal.005
-    second: {fileID: 2100000, guid: bcdc6ae976d9d4876bf72c108f084c1c, type: 2}
+    second: {fileID: 2100000, guid: df58b9e3b46524a4db0028cfb978aab5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_steel
-    second: {fileID: 2100000, guid: b85c1fea445294df19159164c19293a4, type: 2}
+    second: {fileID: 2100000, guid: 12a3089f18ec445ada3ab7db78ac1ea6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_steel.001
-    second: {fileID: 2100000, guid: b85c1fea445294df19159164c19293a4, type: 2}
+    second: {fileID: 2100000, guid: 12a3089f18ec445ada3ab7db78ac1ea6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_steel.002
-    second: {fileID: 2100000, guid: b85c1fea445294df19159164c19293a4, type: 2}
+    second: {fileID: 2100000, guid: 12a3089f18ec445ada3ab7db78ac1ea6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_steel.003
-    second: {fileID: 2100000, guid: b85c1fea445294df19159164c19293a4, type: 2}
+    second: {fileID: 2100000, guid: 12a3089f18ec445ada3ab7db78ac1ea6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_steel.004
-    second: {fileID: 2100000, guid: b85c1fea445294df19159164c19293a4, type: 2}
+    second: {fileID: 2100000, guid: 12a3089f18ec445ada3ab7db78ac1ea6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Inot_S_steel.005
-    second: {fileID: 2100000, guid: b85c1fea445294df19159164c19293a4, type: 2}
+    second: {fileID: 2100000, guid: 12a3089f18ec445ada3ab7db78ac1ea6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Material.001
-    second: {fileID: 2100000, guid: 92981b5b6140d4778b06d3d6a7a8a28e, type: 2}
+    second: {fileID: 2100000, guid: 0214400dda0a547ea803564ff5cbcb25, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Material.002
-    second: {fileID: 2100000, guid: 92981b5b6140d4778b06d3d6a7a8a28e, type: 2}
+    second: {fileID: 2100000, guid: 0214400dda0a547ea803564ff5cbcb25, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -233,32 +233,32 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Metal.001
-    second: {fileID: 2100000, guid: 92981b5b6140d4778b06d3d6a7a8a28e, type: 2}
+    second: {fileID: 2100000, guid: ace3cb2ae9c5547db9c29f9b339bcec2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Metal.002
-    second: {fileID: 2100000, guid: 92981b5b6140d4778b06d3d6a7a8a28e, type: 2}
+    second: {fileID: 2100000, guid: ace3cb2ae9c5547db9c29f9b339bcec2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Metal.003
-    second: {fileID: 2100000, guid: 92981b5b6140d4778b06d3d6a7a8a28e, type: 2}
+    second: {fileID: 2100000, guid: ace3cb2ae9c5547db9c29f9b339bcec2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Metal.004
-    second: {fileID: 2100000, guid: 92981b5b6140d4778b06d3d6a7a8a28e, type: 2}
+    second: {fileID: 2100000, guid: ace3cb2ae9c5547db9c29f9b339bcec2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Metals with imperfections generator.001
-    second: {fileID: 2100000, guid: f23206d15a6e542df9024e683b255289, type: 2}
+    second: {fileID: 2100000, guid: 12fcc5b4ce1dd4ebbb5ce18fd913e198, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Metals with imperfections generator.002
-    second: {fileID: 2100000, guid: 7ed186e9bb31442df959ea3e9c3e4c97, type: 2}
+    second: {fileID: 2100000, guid: 12fcc5b4ce1dd4ebbb5ce18fd913e198, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -338,7 +338,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: WOOD_WHITE.002
-    second: {fileID: 2100000, guid: 4c5c10080416e41c6a65df7df9775b47, type: 2}
+    second: {fileID: 2100000, guid: 0214400dda0a547ea803564ff5cbcb25, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -388,7 +388,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: blackBoard
-    second: {fileID: 2100000, guid: c5a2ec966bf384e3889a68c6a0bf0604, type: 2}
+    second: {fileID: 2100000, guid: 7ce10d2cfd58d4fc49e13ccd36a90975, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -486,7 +486,7 @@ ModelImporter:
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
   referencedClips: []
-  importAnimation: 1
+  importAnimation: 0
   humanDescription:
     serializedVersion: 3
     human: []
