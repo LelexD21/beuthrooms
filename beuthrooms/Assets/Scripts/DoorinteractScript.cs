@@ -5,10 +5,12 @@ using UnityEngine;
 public class DoorinteractScript : MonoBehaviour
 {
     public float interactDistance = 10f;
+    private AudioManager audioManager;
     // Start is called before the first frame update
     void Start()
     {
-    Debug.Log("DoorInteractScript.cs - Start");
+        audioManager = FindObjectOfType<AudioManager>();
+        Debug.Log("DoorInteractScript.cs - Start");
     }
 
     // Update is called once per frame
@@ -29,6 +31,14 @@ public class DoorinteractScript : MonoBehaviour
                     if(KeyInventory.keys[doorScript.index] == true)
                     {
                         doorScript.ChangeDoorState();
+                        if (doorScript.open)
+                        {
+                            audioManager.PlayDoorOpenSound();
+                        }
+                        else
+                        {
+                            audioManager.PlayDoorClosedSound();
+                        }
                     }
                 }
                 else if(hit.collider.CompareTag("Key"))

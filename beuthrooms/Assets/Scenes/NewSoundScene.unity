@@ -123,6 +123,12 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!82 &213276542 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 4606035611332332280, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+    type: 3}
+  m_PrefabInstance: {fileID: 4606035611411094918}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &222699797
 GameObject:
   m_ObjectHideFlags: 0
@@ -348,12 +354,12 @@ PrefabInstance:
         type: 3}
       propertyPath: dooropen
       value: 
-      objectReference: {fileID: 748377215}
+      objectReference: {fileID: 213276542}
     - target: {fileID: 8945313784879363710, guid: c034fa3ccd218d148810ae5790ef3fd3,
         type: 3}
       propertyPath: doorclosed
       value: 
-      objectReference: {fileID: 748377215}
+      objectReference: {fileID: 1109038399}
     - target: {fileID: 8945313784879363710, guid: c034fa3ccd218d148810ae5790ef3fd3,
         type: 3}
       propertyPath: enemySounds.Array.size
@@ -788,6 +794,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6ea136b6114cac945ad8ad73895e48d6, type: 3}
+--- !u!82 &1109038399 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 4654086694566132336, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+    type: 3}
+  m_PrefabInstance: {fileID: 4654086695604907855}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1368742701
 GameObject:
   m_ObjectHideFlags: 0
@@ -1295,8 +1307,8 @@ MonoBehaviour:
   playerdetected: {fileID: 748377213}
   ambienteSound: {fileID: 748377215}
   footsteps: {fileID: 748377214}
-  dooropen: {fileID: 748377215}
-  doorclosed: {fileID: 748377215}
+  dooropen: {fileID: 213276542}
+  doorclosed: {fileID: 1109038399}
 --- !u!1 &1562018336
 GameObject:
   m_ObjectHideFlags: 0
@@ -1532,47 +1544,47 @@ PrefabInstance:
     - target: {fileID: 2074493793767121470, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.000006868435
+      value: 0.0000061653845
       objectReference: {fileID: 0}
     - target: {fileID: 2074493793767121470, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.007486646
+      value: 0.0074866354
       objectReference: {fileID: 0}
     - target: {fileID: 2074493793767121470, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.00005879638
+      value: 0.000060432034
       objectReference: {fileID: 0}
     - target: {fileID: 2074493794015855935, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.000037152422
+      value: 0.00003786399
       objectReference: {fileID: 0}
     - target: {fileID: 2074493794015855935, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0020699133
+      value: 0.00206991
       objectReference: {fileID: 0}
     - target: {fileID: 2074493794015855935, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.00021348419
+      value: -0.00021295014
       objectReference: {fileID: 0}
     - target: {fileID: 2074493794610463441, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.000007329941
+      value: 0.0000069798216
       objectReference: {fileID: 0}
     - target: {fileID: 2074493794610463441, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0074866507
+      value: 0.0074866437
       objectReference: {fileID: 0}
     - target: {fileID: 2074493794610463441, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.00005804964
+      value: 0.000059134454
       objectReference: {fileID: 0}
     - target: {fileID: 6733118142920041441, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
@@ -1629,6 +1641,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7855803819446120057, guid: 24bcd75c0b1276540b77cba84822aa3c,
+        type: 3}
+      propertyPath: audioManager
+      value: 
+      objectReference: {fileID: 1493667907}
     - target: {fileID: 8742335617248831192, guid: 24bcd75c0b1276540b77cba84822aa3c,
         type: 3}
       propertyPath: m_Name
@@ -1779,3 +1796,141 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &4606035611411094918
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 748377212}
+    m_Modifications:
+    - target: {fileID: 4606035611332332282, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_Name
+      value: DoorOpenSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 22.602709
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 27.460184
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -82.847
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606035611332332283, guid: 61d416e13c17ce146b10e3c1cabd8ed2,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 61d416e13c17ce146b10e3c1cabd8ed2, type: 3}
+--- !u!1001 &4654086695604907855
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 748377212}
+    m_Modifications:
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 22.602709
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 27.460184
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -82.847
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132337, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654086694566132338, guid: bfe464aead8f1e74db906dcd6b80ee4c,
+        type: 3}
+      propertyPath: m_Name
+      value: DoorClosedSound
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bfe464aead8f1e74db906dcd6b80ee4c, type: 3}
