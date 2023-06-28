@@ -19,7 +19,7 @@ public class DoorScript : MonoBehaviour
     public void ChangeDoorState()
     {
         open = !open;
-        GetComponent<AudioSource>().Play ();
+       // GetComponent<AudioSource>().Play ();
     }
 
     // Update is called once per frame
