@@ -12,8 +12,22 @@ public class BarManager : MonoBehaviour
     public float staminaamount = 5f;
     private float maxStamina = 5f;
 
+
+    //Batterie
+    public Flashlight flashlight;
+    public float batterieWert = 0f;
+    public float batterieMaxWert = 0f;
+    public GameObject panel66;
+    private bool isPanel66Visible = false;
+    public GameObject panel33;
+    private bool isPanel33Visible = false;
+    public GameObject panel0;    
+    private bool isPanel0Visible = false;
+
     void Start()
     {
+        flashlight = FindObjectOfType<Flashlight>();
+        batterieMaxWert = flashlight.batterieMax;
         UpdateStaminaBar();
     }
 
@@ -22,6 +36,49 @@ public class BarManager : MonoBehaviour
        if(healthamount <= 0){
             SceneManager.LoadScene("DeathScreen");
         } 
+
+        //Batterie 
+        if (batterieWert != flashlight.batterie)
+        {
+            batterieWert = flashlight.batterie;
+        }
+        float batteriePercentage = batterieWert / batterieMaxWert;
+        //panel66
+        if (batteriePercentage < 0.66f && !isPanel66Visible)
+        {
+            panel66.SetActive(true);
+            isPanel66Visible = true;
+        }
+        else if (batteriePercentage >= 0.66f && isPanel66Visible)
+        {
+            panel66.SetActive(false);
+            isPanel66Visible = false;
+        }
+        //panel33
+        if (batteriePercentage < 0.33f && !isPanel33Visible)
+        {
+            panel33.SetActive(true);
+            isPanel33Visible = true;
+        }
+        else if (batteriePercentage >= 0.33f && isPanel33Visible)
+        {
+            panel33.SetActive(false);
+            isPanel33Visible = false;
+        }        
+        //panel0
+          if (batteriePercentage < 0.1f && !isPanel0Visible)
+        {
+            panel0.SetActive(true);
+            isPanel0Visible = true;
+        }
+        else if (batteriePercentage >= 0.1f && isPanel0Visible)
+        {
+            panel0.SetActive(false);
+            isPanel0Visible = false;
+        }
+
+
+
     }
 
     public void TakeDamage(float damage){

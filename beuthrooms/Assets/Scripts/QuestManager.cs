@@ -6,7 +6,6 @@ using UnityEngine.UI;
 
 public class QuestManager : MonoBehaviour
 {
-    private int zettelAnzahl = 0;
 
     void Start()
     {
@@ -16,11 +15,10 @@ public class QuestManager : MonoBehaviour
     {
         
     }
-    
-    public void IncreaseZettelNumber()
+    public void currentZettelAnzahl()
     {
-       zettelAnzahl++;
-       print(zettelAnzahl);
+        int zettelCount = InventoryManager.Instance.GetZettelCount();
+        Debug.Log("Anzahl der Zettel: " + zettelCount);
     }
     
 }
