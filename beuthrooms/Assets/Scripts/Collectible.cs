@@ -6,11 +6,15 @@ using System;
 public class Collectible : MonoBehaviour
 {
     public static event Action OnCollected;
-    
+    public AudioManager audioManager;
+
     private bool isCollectible = false;
     public float rotationSpeed = 50f;
 
-
+    void Start()
+    {
+        audioManager = FindObjectOfType<AudioManager>();
+    }
     // Update is called once per frame
     void Update()
     {
@@ -18,6 +22,7 @@ public class Collectible : MonoBehaviour
     }
     public void Collect()
     {
+        audioManager.PlayPickUp();
         gameObject.SetActive(false);
     }
 
@@ -40,7 +45,9 @@ public class Collectible : MonoBehaviour
         if (isCollectible)
         {
             Collect();
-            OnCollected?.Invoke(); 
+            OnCollected?.Invoke();
+            audioManager.PlayPickUp(); 
+            Destroy(gameObject);
         }
     }
 }

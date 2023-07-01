@@ -7,6 +7,13 @@ public class AudioManager : MonoBehaviour
     public AudioSource playerdetected;
     public AudioSource ambienteSound;
     public AudioSource footsteps;
+
+    public AudioSource pickUp;
+    public AudioSource drinking;
+    public AudioSource eating;
+    public AudioSource inventoryOpen;
+    public AudioSource inventoryClose;
+   
     private bool isChasing;
     private bool isMoving;
     private bool isSneaking;
@@ -70,5 +77,26 @@ public class AudioManager : MonoBehaviour
     {
         PlayFootstepSound();
         footsteps.pitch = 1.5f;
+    }
+
+    public void PlayEating()
+    {
+        eating.Play();
+    }
+    public void PlayDrinking()
+    {
+        drinking.Play();
+    }
+    public void PlayPickUp()
+    {
+        pickUp.Play();
+    }
+    public void PlayInventoryClose()
+    {
+        inventoryClose.Play();
+    }
+      public void PlayInventoryOpen()
+    {
+        inventoryOpen.Play();
     }
 }

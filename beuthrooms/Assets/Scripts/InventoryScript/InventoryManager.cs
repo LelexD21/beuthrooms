@@ -22,6 +22,7 @@ public class InventoryManager : MonoBehaviour
     void Start()
     {
         controller = FindObjectOfType<FirstPersonController>();
+        audioManager = FindObjectOfType<AudioManager>();
         SetInventoryItems();
     }
     void Update()
@@ -92,6 +93,7 @@ public class InventoryManager : MonoBehaviour
 
         foreach (var itemController in InventoryItemsRight)
         {
+            audioManager.PlayInventoryClose();
             itemController.gameObject.SetActive(false);
         }
 
@@ -106,6 +108,7 @@ public class InventoryManager : MonoBehaviour
         {
             if (i < InventoryItemsRight.Length)
             {
+                audioManager.PlayInventoryOpen();
                 InventoryItemsRight[i].gameObject.SetActive(true);
                 InventoryItemsRight[i].AddItem(Items[i]);
             }

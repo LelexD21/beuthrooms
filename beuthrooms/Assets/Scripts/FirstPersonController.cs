@@ -69,7 +69,6 @@ public class FirstPersonController : MonoBehaviour
 
         //sound
         audioManager = GameObject.FindGameObjectWithTag("SoundController").GetComponent<AudioManager>();
-
     }
 
     private void Update()
@@ -224,10 +223,12 @@ public class FirstPersonController : MonoBehaviour
     }
 
     public void IncreaseStamina(int value){
+        audioManager.PlayDrinking();
         stamina+= value;
         barManager.FillStamina(10.0f * Time.deltaTime);
     }
     public void IncreaseHealth(int value){
+        audioManager.PlayEating();
         //hp  +=value;
     }
 }
