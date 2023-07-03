@@ -21,15 +21,15 @@ public class Zettel : MonoBehaviour
         switch(itemID)
                 {
                     case 2:
-                        textMeshPro.text = "Hallo EINS";
+                        textMeshPro.text = "Hallo ich bin Zettel EINS";
                         panel.SetActive(true);
                         break;
                     case 3:
-                        textMeshPro.text = "Hallo ZWEI";
+                        textMeshPro.text = "Hallo ich bin Zettel ZWEI";
                         panel.SetActive(true);
                         break;
                     case 4:
-                        textMeshPro.text = "Hallo DREI";
+                        textMeshPro.text = "Hallo ich bin Zettel DREI";
                         panel.SetActive(true);
                         break;   
                     default:
