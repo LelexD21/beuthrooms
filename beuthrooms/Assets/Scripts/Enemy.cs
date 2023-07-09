@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -41,6 +40,7 @@ public class Enemy : MonoBehaviour
             if (!isChasing)
             {
                 StartChasing();
+                OpenDoor(); // Hier wird die OpenDoor()-Funktion aufgerufen
             }
 
             ChasePlayer();
@@ -113,7 +113,7 @@ public class Enemy : MonoBehaviour
             timer += 0.5f;
         }
 
-        // Nach 15 Sekunde Zum Spieler bewegen
+        // Nach 15 Sekunden Zum Spieler bewegen
         enemy.SetDestination(playerTarget.position);
 
         yield return new WaitForSeconds(15f);
@@ -121,37 +121,53 @@ public class Enemy : MonoBehaviour
         canMoveToPlayer = true;
     }
 
-private Vector3 GetRandomPointInPatrolRange()
-{
-    Vector3 randomDirection = Random.insideUnitSphere * (patrolRange + 5.0f);
-    randomDirection += transform.position;
-
-    NavMeshHit hit;
-    if (NavMesh.SamplePosition(randomDirection, out hit, patrolRange, NavMesh.AllAreas))
+    private Vector3 GetRandomPointInPatrolRange()
     {
-        // Versuche, den zufälligen Punkt näher an der Mitte des NavMesh zu platzieren
-        NavMeshPath path = new NavMeshPath();
-        if (NavMesh.CalculatePath(transform.position, hit.position, NavMesh.AllAreas, path))
+        Vector3 randomDirection = Random.insideUnitSphere * (patrolRange + 5.0f);
+        randomDirection += transform.position;
+
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(randomDirection, out hit, patrolRange, NavMesh.AllAreas))
         {
-            Vector3[] corners = path.corners;
-            if (corners.Length >= 2)
+            // Versuche, den zufälligen Punkt näher an der Mitte des NavMesh zu platzieren
+            NavMeshPath path = new NavMeshPath();
+            if (NavMesh.CalculatePath(transform.position, hit.position, NavMesh.AllAreas, path))
             {
-                float distanceToMidpoint = Vector3.Distance(corners[0], corners[corners.Length / 2]);
-                float distanceToHit = Vector3.Distance(transform.position, hit.position);
-                if (distanceToMidpoint < distanceToHit)
+                Vector3[] corners = path.corners;
+                if (corners.Length >= 2)
                 {
-                    return corners[corners.Length / 2];
+                    float distanceToMidpoint = Vector3.Distance(corners[0], corners[corners.Length / 2]);
+                    float distanceToHit = Vector3.Distance(transform.position, hit.position);
+                    if (distanceToMidpoint < distanceToHit)
+                    {
+                        return corners[corners.Length / 2];
+                    }
                 }
             }
+
+            return hit.position;
         }
-        
-        return hit.position;
+
+        return transform.position;
     }
 
-    return transform.position;
-}
+    private void OpenDoor()
+    {
+        // Finde alle Türen mit dem Tag "Door"
+        GameObject[] doors = GameObject.FindGameObjectsWithTag("Door");
 
+        // Durchlaufe alle Türen
+        foreach (GameObject door in doors)
+        {
+            DoorScript doorScript = door.GetComponent<DoorScript>();
 
+            // Überprüfe, ob die Tür den gewünschten Index hat und sich in der Nähe des Feindes befindet
+            if (doorScript != null && doorScript.index == 0 && Vector3.Distance(transform.position, door.transform.position) < patrolRange)
+            {
+                doorScript.ChangeDoorState();
+            }
+        }
+    }
 
     private void OnCollisionEnter(Collision collision)
     {
