@@ -76,9 +76,6 @@ public class BarManager : MonoBehaviour
             panel0.SetActive(false);
             isPanel0Visible = false;
         }
-
-
-
     }
 
     public void TakeDamage(float damage){
