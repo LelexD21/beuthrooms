@@ -2129,8 +2129,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthbar: {fileID: 833867759}
-  healthamount: 50
-  healthamountMAX: 100
+  healthamount: 150
+  healthamountMAX: 200
   staminaBar: {fileID: 833867758}
   fpController: {fileID: 0}
   staminaWert: 0

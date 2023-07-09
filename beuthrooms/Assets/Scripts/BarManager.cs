@@ -8,8 +8,8 @@ public class BarManager : MonoBehaviour
 {
      [Header("Health")]
     public Image healthbar;
-    public float healthamount = 50f;
-    public float healthamountMAX = 100f;
+    public float healthamount = 0f;
+    public float healthamountMAX = 0f;
 
      [Header("Stamina")]
     public Image staminaBar;
@@ -30,6 +30,8 @@ public class BarManager : MonoBehaviour
     void Start()
     {
         //LEBEN
+        healthamount = 150f;
+        healthamountMAX = 200f;
         UpdateHealthBar(); 
         //Batterie 
         flashlight = FindObjectOfType<Flashlight>();
@@ -94,13 +96,12 @@ public class BarManager : MonoBehaviour
     }
     public void TakeDamage(float damage){
         healthamount -= damage;
-        healthbar.fillAmount = healthamount / 100f;
     }
 
     public void Heal(float healing){
         healthamount += healing;
-        healthamount = Mathf.Clamp(healthamount, 0, 100);
-        UpdateStaminaBar();   
+        healthamount = Mathf.Clamp(healthamount, 0f, healthamountMAX);
+        UpdateHealthBar()  ;
     }
     public void UpdateStaminaBar()
     {
