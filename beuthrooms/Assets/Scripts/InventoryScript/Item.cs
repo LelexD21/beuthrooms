@@ -14,7 +14,8 @@ public class Item : ScriptableObject
     public enum ItemType{
         ClubMath,
         Zettel,
-        Belasto
+        Belasto,
+        Key
     }
     // Start is called before the first frame update
     void Start()

@@ -17,10 +17,13 @@ public class AudioManager : MonoBehaviour
     private bool isChasing;
     private bool isMoving;
     private bool isSneaking;
+
+
+
+
     // Start is called before the first frame update
     void Start()
     {
-        
     }
 
     // Update is called once per frame
@@ -41,7 +44,6 @@ public class AudioManager : MonoBehaviour
                 playerdetected.Stop();
                 ambienteSound.Play();
             }
-           
         }
     }
 
@@ -85,7 +87,7 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayDrinking()
     {
-        drinking.Play();
+        drinking.Play();  
     }
     public void PlayPickUp()
     {

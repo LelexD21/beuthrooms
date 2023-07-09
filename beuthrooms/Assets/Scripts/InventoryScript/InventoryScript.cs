@@ -28,6 +28,7 @@ public class InventoryScript : MonoBehaviour
             if(showInventory == false){
                 audioManager.PlayInventoryOpen();
                 Cursor.visible = true; 
+                Time.timeScale = 0f;
                 Cursor.lockState = CursorLockMode.None;
                 Inventory.gameObject.SetActive(true);
                 showInventory = true;
@@ -36,6 +37,7 @@ public class InventoryScript : MonoBehaviour
             else{
                 audioManager.PlayInventoryClose();
                 Cursor.visible = false; 
+                Time.timeScale = 1f;
                 Cursor.lockState = CursorLockMode.Locked;
                 Inventory.gameObject.SetActive(false);
                 showInventory = false;
@@ -51,6 +53,7 @@ public class InventoryScript : MonoBehaviour
         {
             if(showInventory == true){
                 audioManager.PlayInventoryClose();
+                Time.timeScale = 1f;
                 Cursor.visible = false; 
                 Cursor.lockState = CursorLockMode.Locked;
                 Inventory.gameObject.SetActive(false);

@@ -9,13 +9,11 @@ public class InventoryItemController : MonoBehaviour
     public Item item;
     FirstPersonController controller;
     Zettel zettel;
-    QuestManager questManager;
 
     void Start()
     {
         controller = FindObjectOfType<FirstPersonController>();
         zettel = FindObjectOfType<Zettel>();
-        questManager = new QuestManager();
     }
     void Update()
     {
@@ -29,7 +27,7 @@ public class InventoryItemController : MonoBehaviour
     
     public void AddItem(Item newItem)
     {
-       item = newItem;
+        item = newItem;  //Fügt Item in der Inventar liste ein
     }
     
    public void UseItem()
@@ -39,7 +37,6 @@ public class InventoryItemController : MonoBehaviour
         {
             if(item.itemType == Item.ItemType.Zettel)
             {
-                questManager.currentZettelAnzahl();
                 zettel.ShowPanel(item.id); 
             }
             else
@@ -60,5 +57,4 @@ public class InventoryItemController : MonoBehaviour
             }
         }
     }
-
 }

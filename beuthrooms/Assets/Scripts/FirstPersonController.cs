@@ -76,30 +76,30 @@ public class FirstPersonController : MonoBehaviour
         GroundCheck();
         Movement();
 
-    isMoving = (horiInput != 0 || vertInput != 0);
+        isMoving = (horiInput != 0 || vertInput != 0);
 
-    if (isMoving)
-    {
-        if (Input.GetKey(sprintKey))
+        if (isMoving)
         {
-            audioManager.PlayFootstepSoundFaster();
-        }
-        else
-        {
-            audioManager.PlayFootstepSound();
-        }
+            if (Input.GetKey(sprintKey))
+            {
+                audioManager.PlayFootstepSoundFaster();
+            }
+            else
+            {
+                audioManager.PlayFootstepSound();
+            }
 
-        if (Input.GetKeyDown(interactionKey))
-        {
-            if (currentCollectible != null)
+            if (Input.GetKeyDown(interactionKey))
             {
-                currentCollectible.OnCollectKeyPressed();
+                if (currentCollectible != null)
+                {
+                    currentCollectible.OnCollectKeyPressed();
+                }
+                if (currentPickUp != null)
+                {
+                    currentPickUp.OnCollectKeyPressed();
+                }
             }
-            if (currentPickUp != null)
-            {
-                currentPickUp.OnCollectKeyPressed();
-            }
-        }
     }
     else
     {

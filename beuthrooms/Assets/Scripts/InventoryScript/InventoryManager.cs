@@ -14,6 +14,9 @@ public class InventoryManager : MonoBehaviour
     public InventoryItemController[] InventoryItemsRight;
     public InventoryItemController[] InventoryItemsLeft;
     FirstPersonController controller;
+    QuestManager questManager;
+
+
 
     private void Awake()
     {
@@ -23,11 +26,14 @@ public class InventoryManager : MonoBehaviour
     {
         controller = FindObjectOfType<FirstPersonController>();
         SetInventoryItems();
+        questManager = FindObjectOfType<QuestManager>();
+
     }
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Escape))
         {
+            SetInventoryItems();
             foreach (Transform child in ItemContentRight)
             {
                 Destroy(child.gameObject);
@@ -56,7 +62,6 @@ public class InventoryManager : MonoBehaviour
                     itemIcon.sprite = item.icon;
                 }
             }
-            SetInventoryItems();
         }
         if(Input.GetKeyDown(KeyCode.Q))
         {
@@ -79,7 +84,8 @@ public class InventoryManager : MonoBehaviour
     }
     public void Add(Item item)
     {
-        Items.Add(item);
+        questManager.currentZettelAnzahl();
+        Items.Add(item); //Fügt Item in die Liste der Items aus aus der dann Inventar erstellt wird
     }
     public void Remove(Item item)
     {
@@ -93,6 +99,7 @@ public class InventoryManager : MonoBehaviour
         foreach (var itemController in InventoryItemsRight)
         {
             itemController.gameObject.SetActive(false);
+            
         }
 
         foreach (var itemController in InventoryItemsLeft)
@@ -148,5 +155,8 @@ public int GetZettelCount()
 
     return zettelCount;
 }
-
+    public void addKey(Item itemKey)
+    {  
+        Items.Add(itemKey);
+    }
 }
