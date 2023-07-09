@@ -6,14 +6,17 @@ using UnityEngine.SceneManagement;
 
 public class BarManager : MonoBehaviour
 {
+     [Header("Health")]
     public Image healthbar;
-    public float healthamount = 100f;
+    public float healthamount = 50f;
+    public float healthamountMAX = 100f;
+
+     [Header("Stamina")]
     public Image staminaBar;
-    public float staminaamount = 5f;
-    private float maxStamina = 5f;
-
-
-    //Batterie
+    public FirstPersonController fpController;
+    public float staminaWert = 0f;
+    public float maxStamina = 0f;
+     [Header("Batterie")]
     public Flashlight flashlight;
     public float batterieWert = 0f;
     public float batterieMaxWert = 0f;
@@ -26,17 +29,29 @@ public class BarManager : MonoBehaviour
 
     void Start()
     {
+        //LEBEN
+        UpdateHealthBar(); 
+        //Batterie 
         flashlight = FindObjectOfType<Flashlight>();
         batterieMaxWert = flashlight.batterieMax;
+        //Stamina 
+        fpController = FindObjectOfType<FirstPersonController>();
+        maxStamina =  fpController.maxStamina;
+        staminaWert = fpController.stamina;
         UpdateStaminaBar();
     }
 
     void Update()
     {
+
+       //Stamina
+        staminaWert = fpController.stamina;
+        UpdateStaminaBar();
+        //LEBEN
+        UpdateHealthBar();
        if(healthamount <= 0){
             SceneManager.LoadScene("DeathScreen");
         } 
-
         //Batterie 
         if (batterieWert != flashlight.batterie)
         {
@@ -77,7 +92,6 @@ public class BarManager : MonoBehaviour
             isPanel0Visible = false;
         }
     }
-
     public void TakeDamage(float damage){
         healthamount -= damage;
         healthbar.fillAmount = healthamount / 100f;
@@ -88,21 +102,14 @@ public class BarManager : MonoBehaviour
         healthamount = Mathf.Clamp(healthamount, 0, 100);
         UpdateStaminaBar();   
     }
-
-    public void LoseStamina(float stamina){
-        staminaamount -= stamina;
-        staminaamount = Mathf.Clamp(staminaamount, 0f, maxStamina);
-        staminaBar.fillAmount = staminaamount / 5f;
-    }
-
-    public void FillStamina(float stamina){
-        staminaamount += stamina;
-        staminaamount = Mathf.Clamp(staminaamount, 0f, maxStamina);
-        UpdateStaminaBar();
-    }
-
-     private void UpdateStaminaBar()
+    public void UpdateStaminaBar()
     {
-        staminaBar.fillAmount = staminaamount / maxStamina;
+        float fillAmount = staminaWert / maxStamina;
+        staminaBar.fillAmount = fillAmount;
+    }
+    public void UpdateHealthBar()
+    {
+        float fillAmount = healthamount / healthamountMAX;
+        healthbar.fillAmount = fillAmount;
     }
 }

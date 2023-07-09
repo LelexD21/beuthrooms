@@ -16,8 +16,6 @@ public class InventoryManager : MonoBehaviour
     FirstPersonController controller;
     QuestManager questManager;
 
-
-
     private void Awake()
     {
         Instance = this;
@@ -25,15 +23,12 @@ public class InventoryManager : MonoBehaviour
     void Start()
     {
         controller = FindObjectOfType<FirstPersonController>();
-        SetInventoryItems();
         questManager = FindObjectOfType<QuestManager>();
-
     }
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Escape))
+        if(Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Escape))
         {
-            SetInventoryItems();
             foreach (Transform child in ItemContentRight)
             {
                 Destroy(child.gameObject);
@@ -42,26 +37,8 @@ public class InventoryManager : MonoBehaviour
             {
                 Destroy(child.gameObject);
             }
-            foreach (var item in Items)
-            {
-                if (item.itemType == Item.ItemType.Zettel)
-                {
-                    GameObject obj = Instantiate(InventoryItem, ItemContentRight);
-                    var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
-                    var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
-
-                    itemName.text = item.itemName;
-                    itemIcon.sprite = item.icon;
-                }
-                else
-                {
-                    GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
-                    var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
-                    var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
-                    itemName.text = item.itemName;
-                    itemIcon.sprite = item.icon;
-                }
-            }
+            SetInventoryItems();
+    
         }
         if(Input.GetKeyDown(KeyCode.Q))
         {
@@ -99,7 +76,6 @@ public class InventoryManager : MonoBehaviour
         foreach (var itemController in InventoryItemsRight)
         {
             itemController.gameObject.SetActive(false);
-            
         }
 
         foreach (var itemController in InventoryItemsLeft)
@@ -107,44 +83,52 @@ public class InventoryManager : MonoBehaviour
             itemController.gameObject.SetActive(false);
         }
 
-        for (int i = 0; i < Items.Count; i++)
+        foreach (var item in Items)
         {
-        if (Items[i].itemType == Item.ItemType.Zettel)
-        {
-            if (i < InventoryItemsRight.Length)
+            if (item.itemType == Item.ItemType.Zettel)
             {
-                InventoryItemsRight[i].gameObject.SetActive(true);
-                InventoryItemsRight[i].AddItem(Items[i]);
+                if (ItemContentRight.childCount < InventoryItemsRight.Length)
+                {
+                    InventoryItemsRight[ItemContentRight.childCount].gameObject.SetActive(true);
+                    InventoryItemsRight[ItemContentRight.childCount].AddItem(item);
+                }
+                else
+                {
+                    GameObject obj = Instantiate(InventoryItem, ItemContentRight);
+                    var itemController = obj.GetComponent<InventoryItemController>();
+                    
+                    var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
+                    var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
+                    itemName.text = item.itemName;
+                    itemIcon.sprite = item.icon;
+
+                    itemController.AddItem(item);
+                }
             }
             else
             {
-                GameObject obj = Instantiate(InventoryItem, ItemContentRight);
-                var itemController = obj.GetComponent<InventoryItemController>();
-                itemController.AddItem(Items[i]);
-                InventoryItemsRight = ItemContentRight.GetComponentsInChildren<InventoryItemController>();
-            }
-        }
-        else
-        {
-            if (i < InventoryItemsLeft.Length)
-            {
-                InventoryItemsLeft[i].gameObject.SetActive(true);
-                InventoryItemsLeft[i].AddItem(Items[i]);
-            }
-            else
-            {
-                GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
-                var itemController = obj.GetComponent<InventoryItemController>();
-                itemController.AddItem(Items[i]);
-                InventoryItemsLeft = ItemContentLeft.GetComponentsInChildren<InventoryItemController>();
+                if (ItemContentLeft.childCount < InventoryItemsLeft.Length)
+                {
+                    InventoryItemsLeft[ItemContentLeft.childCount].gameObject.SetActive(true);
+                    InventoryItemsLeft[ItemContentLeft.childCount].AddItem(item);
+                }
+                else
+                {
+                    GameObject obj = Instantiate(InventoryItem, ItemContentLeft);
+                    var itemController = obj.GetComponent<InventoryItemController>();
+                    var itemName = obj.transform.Find("ItemName").GetComponent<Text>();
+                    var itemIcon = obj.transform.Find("ItemIcon").GetComponent<Image>();
+                    itemName.text = item.itemName;
+                    itemIcon.sprite = item.icon;
+                    itemController.AddItem(item);
+                }
             }
         }
     }
-}
+
 public int GetZettelCount()
 {
     int zettelCount = 0;
-
     foreach (var item in Items)
     {
         if (item.itemType == Item.ItemType.Zettel)
@@ -152,11 +136,10 @@ public int GetZettelCount()
             zettelCount++;
         }
     }
-
     return zettelCount;
 }
-    public void addKey(Item itemKey)
-    {  
-        Items.Add(itemKey);
-    }
+public void addKey(Item itemKey)
+{  
+    Items.Add(itemKey);
+}
 }

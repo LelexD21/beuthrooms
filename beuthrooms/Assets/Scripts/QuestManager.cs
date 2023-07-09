@@ -34,6 +34,5 @@ public class QuestManager : MonoBehaviour
                 Debug.Log("Key ist NULL!");
             }
         }
-        
     }
 }
