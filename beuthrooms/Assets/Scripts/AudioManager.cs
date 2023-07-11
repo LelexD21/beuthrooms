@@ -7,15 +7,25 @@ public class AudioManager : MonoBehaviour
     public AudioSource playerdetected;
     public AudioSource ambienteSound;
     public AudioSource footsteps;
+
+    public AudioSource pickUp;
+    public AudioSource drinking;
+    public AudioSource eating;
+    public AudioSource inventoryOpen;
+    public AudioSource inventoryClose;
+   
     public AudioSource dooropen;
     public AudioSource doorclosed;
     private bool isChasing;
     private bool isMoving;
     private bool isSneaking;
+
+
+
+
     // Start is called before the first frame update
     void Start()
     {
-        
     }
 
     // Update is called once per frame
@@ -36,7 +46,6 @@ public class AudioManager : MonoBehaviour
                 playerdetected.Stop();
                 ambienteSound.Play();
             }
-           
         }
     }
 
@@ -72,6 +81,27 @@ public class AudioManager : MonoBehaviour
     {
         PlayFootstepSound();
         footsteps.pitch = 1.5f;
+    }
+
+    public void PlayEating()
+    {
+        eating.Play();
+    }
+    public void PlayDrinking()
+    {
+        drinking.Play();  
+    }
+    public void PlayPickUp()
+    {
+        pickUp.Play();
+    }
+    public void PlayInventoryClose()
+    {
+        inventoryClose.Play();
+    }
+      public void PlayInventoryOpen()
+    {
+        inventoryOpen.Play();
     }
 
     public void PlayDoorOpenSound(){

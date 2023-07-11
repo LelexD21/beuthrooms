@@ -27,7 +27,7 @@ public class InventoryItemController : MonoBehaviour
     
     public void AddItem(Item newItem)
     {
-       item = newItem;
+        item = newItem;  //Fügt Item in der Inventar liste ein
     }
     
    public void UseItem()
@@ -37,17 +37,17 @@ public class InventoryItemController : MonoBehaviour
         {
             if(item.itemType == Item.ItemType.Zettel)
             {
-                 zettel.ShowPanel(item.id); 
+                zettel.ShowPanel(item.id); 
             }
             else
             {
                 switch(item.itemType)
                 {
                     case Item.ItemType.ClubMath:
-                        controller.IncreaseStamina(500);
+                        controller.IncreaseStamina(item.value);
                         break;
                     case Item.ItemType.Belasto:
-                        controller.IncreaseHealth(5);
+                        controller.IncreaseHealth(item.value);
                         break;
                     default:
                             break;
@@ -57,5 +57,4 @@ public class InventoryItemController : MonoBehaviour
             }
         }
     }
-
 }

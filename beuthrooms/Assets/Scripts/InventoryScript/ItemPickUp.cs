@@ -6,9 +6,9 @@ using System;
 public class ItemPickUp : MonoBehaviour
 {   
     public Item Item;
+    public AudioManager audioManager;
     public static event Action OnCollected;
     public float rotationSpeed = 50f;
-
     private bool isCollectible = false;
     private bool isRoate = false;
 
@@ -17,6 +17,10 @@ public class ItemPickUp : MonoBehaviour
         if(isRoate){
             transform.Rotate(Vector3.forward * rotationSpeed * Time.deltaTime);
         }
+    }
+     void Start()
+    {
+        audioManager = FindObjectOfType<AudioManager>();
     }
     public void Collect()
     {
@@ -46,7 +50,8 @@ public class ItemPickUp : MonoBehaviour
         {
             Collect();
             InventoryManager.Instance.Add(Item);
-            OnCollected?.Invoke(); 
+            OnCollected?.Invoke();
+            audioManager.PlayPickUp(); 
             Destroy(gameObject);
         }
     }

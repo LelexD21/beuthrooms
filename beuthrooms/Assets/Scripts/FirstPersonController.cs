@@ -10,8 +10,8 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private float sprintSpeed = 8.0f;
     [SerializeField] private float normalSprintSpeed = 8.0f;
     [SerializeField] private float sneakSpeed = 0.5f;
-    [SerializeField] private float stamina = 5.0f;
-    [SerializeField] private float maxStamina = 5.0f;
+    [SerializeField] public float stamina = 5.0f;
+    [SerializeField] public float maxStamina = 5.0f;
     [SerializeField] private CharacterController controller;
     
     [Header("Keybinds")]
@@ -69,7 +69,6 @@ public class FirstPersonController : MonoBehaviour
 
         //sound
         audioManager = GameObject.FindGameObjectWithTag("SoundController").GetComponent<AudioManager>();
-
     }
 
     private void Update()
@@ -77,30 +76,30 @@ public class FirstPersonController : MonoBehaviour
         GroundCheck();
         Movement();
 
-    isMoving = (horiInput != 0 || vertInput != 0);
+        isMoving = (horiInput != 0 || vertInput != 0);
 
-    if (isMoving)
-    {
-        if (Input.GetKey(sprintKey))
+        if (isMoving)
         {
-            audioManager.PlayFootstepSoundFaster();
-        }
-        else
-        {
-            audioManager.PlayFootstepSound();
-        }
+            if (Input.GetKey(sprintKey))
+            {
+                audioManager.PlayFootstepSoundFaster();
+            }
+            else
+            {
+                audioManager.PlayFootstepSound();
+            }
 
-        if (Input.GetKeyDown(interactionKey))
-        {
-            if (currentCollectible != null)
+            if (Input.GetKeyDown(interactionKey))
             {
-                currentCollectible.OnCollectKeyPressed();
+                if (currentCollectible != null)
+                {
+                    currentCollectible.OnCollectKeyPressed();
+                }
+                if (currentPickUp != null)
+                {
+                    currentPickUp.OnCollectKeyPressed();
+                }
             }
-            if (currentPickUp != null)
-            {
-                currentPickUp.OnCollectKeyPressed();
-            }
-        }
     }
     else
     {
@@ -158,7 +157,7 @@ public class FirstPersonController : MonoBehaviour
             controller.Move(velocity * Time.deltaTime);
 
             // Stamina in der UI aktualisieren
-            barManager.LoseStamina(1.0f * Time.deltaTime);
+           // barManager.LoseStamina(1.0f * Time.deltaTime);
         }
         else if (Input.GetKey(sneakKey))
         {
@@ -168,7 +167,7 @@ public class FirstPersonController : MonoBehaviour
             //sneak
             transform.localScale= new Vector3(transform.localScale.x , crouchYScale , transform.localScale.z);
             rb.AddForce(Vector3.down * 5f, ForceMode.Impulse);
-            barManager.LoseStamina(0.0f * Time.deltaTime);
+            //barManager.LoseStamina(0.0f * Time.deltaTime);
         }
         else
         {
@@ -185,7 +184,7 @@ public class FirstPersonController : MonoBehaviour
             controller.Move(velocity * Time.deltaTime);
 
             // Stamina in der UI aktualisieren
-            barManager.FillStamina(3.0f * Time.deltaTime);
+           // barManager.FillStamina(3.0f * Time.deltaTime);
 
             // Stamina-Wert begrenzen
             stamina = Mathf.Clamp(stamina, 0.0f, maxStamina);
@@ -224,10 +223,12 @@ public class FirstPersonController : MonoBehaviour
     }
 
     public void IncreaseStamina(int value){
+        audioManager.PlayDrinking();
         stamina+= value;
-        barManager.FillStamina(10.0f * Time.deltaTime);
+       // barManager.FillStamina(10.0f * Time.deltaTime);
     }
     public void IncreaseHealth(int value){
-        //hp  +=value;
+        audioManager.PlayEating();
+        barManager.Heal(value);
     }
 }
