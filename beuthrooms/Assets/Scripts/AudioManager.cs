@@ -12,17 +12,24 @@ public class AudioManager : MonoBehaviour
     private bool isChasing;
     private bool isMoving;
     private bool isSneaking;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
 
+    public float masterVolume = 1f;
+    public float musicVolume = 1f;
+    public float sfxVolume = 1f;
+    
     // Update is called once per frame
     void Update()
     {
         if (isChasing)
         {
+            
+            // Set volumes based on the variables
+            playerdetected.volume = masterVolume * sfxVolume;
+            ambienteSound.volume = masterVolume * musicVolume;
+            footsteps.volume = masterVolume * sfxVolume;
+            dooropen.volume = masterVolume * sfxVolume;
+            doorclosed.volume = masterVolume * sfxVolume;
+            
             if(!playerdetected.isPlaying){
             Debug.Log("Chasing: " + playerdetected.isPlaying);
             ambienteSound.Stop();
