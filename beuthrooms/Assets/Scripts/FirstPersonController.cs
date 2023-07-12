@@ -171,7 +171,7 @@ public class FirstPersonController : MonoBehaviour
         }
         else
         {
-            stamina = Mathf.Clamp(stamina + (3.0f * Time.deltaTime), 0.0f, maxStamina);
+            //stamina = Mathf.Clamp(stamina + (3.0f * Time.deltaTime), 0.0f, maxStamina);
 
             if (stamina == maxStamina)
             {

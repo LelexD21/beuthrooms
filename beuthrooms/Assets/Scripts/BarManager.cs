@@ -30,7 +30,7 @@ public class BarManager : MonoBehaviour
     void Start()
     {
         //LEBEN
-        healthamount = 150f;
+        healthamount = 200f;
         healthamountMAX = 200f;
         UpdateHealthBar(); 
         //Batterie 
