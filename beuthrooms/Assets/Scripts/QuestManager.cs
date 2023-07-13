@@ -36,4 +36,9 @@ public class QuestManager : MonoBehaviour
             }
         }
     }
+
+    public int getZettelZiel()
+    {
+        return zettelZiel;
+    }
 }
