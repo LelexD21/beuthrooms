@@ -8,6 +8,7 @@ public class QuestManager : MonoBehaviour
     public int zettelZiel = 5; 
     public Item itemQM;
     private bool isItemAdded = false;
+    private int lastZettelId = -1; 
 
     void Start()
     {
@@ -16,7 +17,7 @@ public class QuestManager : MonoBehaviour
 
     void Update()
     {
-        
+
     }
 
     public void currentZettelAnzahl()
@@ -26,7 +27,9 @@ public class QuestManager : MonoBehaviour
         {
             if (zettelCount >= zettelZiel && !isItemAdded)
             {
+                Debug.Log("hallo bin hier hier " + itemQM.id);
                 itemQM.value = 3;
+                lastZettelId = itemQM.id;
                 InventoryManager.Instance.addKey(itemQM);
                 isItemAdded = true;
             }
@@ -36,8 +39,7 @@ public class QuestManager : MonoBehaviour
             }
         }
     }
-
-    public int getZettelZiel()
+    public int getlastZettelId()
     {
         return zettelZiel;
     }
