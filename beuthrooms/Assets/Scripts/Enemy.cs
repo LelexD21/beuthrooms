@@ -70,7 +70,7 @@ public class Enemy : MonoBehaviour
     private void StopChasing()
     {
         isChasing = false;
-        audioManager.StopChasing();
+        //audioManager.StopChasing();
     }
 
     private void ChasePlayer()
@@ -169,15 +169,23 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    /*private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            BarManager playerBar = collision.gameObject.GetComponent<BarManager>();
+            BarManager playerBar = FindObjectOfType<BarManager>();
             if (playerBar != null)
             {
                 playerBar.TakeDamage(damage);
             }
         }
-    }
+    }*/
+
+    private void OnCollisionEnter(Collision collision){         
+        if (collision.gameObject.CompareTag("Player")){             
+            BarManager playerBar = FindObjectOfType<BarManager>();             
+            if (playerBar != null){                 
+                playerBar.TakeDamage(damage);   }         
+            }     
+        }
 }

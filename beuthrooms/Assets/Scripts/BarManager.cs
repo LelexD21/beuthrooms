@@ -96,12 +96,13 @@ public class BarManager : MonoBehaviour
     }
     public void TakeDamage(float damage){
         healthamount -= damage;
+        Debug.Log("takedamage" + damage);
     }
 
     public void Heal(float healing){
         healthamount += healing;
         healthamount = Mathf.Clamp(healthamount, 0f, healthamountMAX);
-        UpdateHealthBar()  ;
+        UpdateHealthBar();
     }
     public void UpdateStaminaBar()
     {
