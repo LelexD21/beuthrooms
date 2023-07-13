@@ -77,6 +77,17 @@ public class FirstPersonController : MonoBehaviour
         Movement();
 
         isMoving = (horiInput != 0 || vertInput != 0);
+         if (Input.GetKeyDown(interactionKey))
+            {
+                if (currentCollectible != null)
+                {
+                    currentCollectible.OnCollectKeyPressed();
+                }
+                if (currentPickUp != null)
+                {
+                    currentPickUp.OnCollectKeyPressed();
+                }
+            }
 
         if (isMoving)
         {
@@ -87,18 +98,6 @@ public class FirstPersonController : MonoBehaviour
             else
             {
                 audioManager.PlayFootstepSound();
-            }
-
-            if (Input.GetKeyDown(interactionKey))
-            {
-                if (currentCollectible != null)
-                {
-                    currentCollectible.OnCollectKeyPressed();
-                }
-                if (currentPickUp != null)
-                {
-                    currentPickUp.OnCollectKeyPressed();
-                }
             }
     }
     else
