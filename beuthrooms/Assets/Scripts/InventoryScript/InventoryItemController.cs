@@ -49,6 +49,10 @@ public class InventoryItemController : MonoBehaviour
                     case Item.ItemType.Belasto:
                         controller.IncreaseHealth(item.value);
                         break;
+                    case Item.ItemType.Key:
+                        Debug.Log("keyId_ " + item.value);
+                        KeyInventory.keys[item.value]= true;
+                        break;
                     default:
                             break;
                 }

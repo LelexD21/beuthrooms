@@ -26,6 +26,7 @@ public class QuestManager : MonoBehaviour
         {
             if (zettelCount >= zettelZiel && !isItemAdded)
             {
+                itemQM.value = 3;
                 InventoryManager.Instance.addKey(itemQM);
                 isItemAdded = true;
             }

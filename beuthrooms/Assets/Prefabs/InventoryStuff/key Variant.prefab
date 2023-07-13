@@ -94,7 +94,6 @@ GameObject:
   - component: {fileID: 6985280027704211871}
   - component: {fileID: 1629260460300196025}
   - component: {fileID: 4847270262607872809}
-  - component: {fileID: 4739329626828161013}
   - component: {fileID: 4426480767139132770}
   m_Layer: 0
   m_Name: key Variant
@@ -146,19 +145,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   item: {fileID: 11400000, guid: 3ef3d9381669e6741a25201e7b00f418, type: 2}
---- !u!114 &4739329626828161013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6586459227668747726}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfb36cf9d0050ec44a55e5ad8314c09e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  index: 3
 --- !u!114 &4426480767139132770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174,3 +160,4 @@ MonoBehaviour:
   Item: {fileID: 11400000, guid: 3ef3d9381669e6741a25201e7b00f418, type: 2}
   audioManager: {fileID: 0}
   rotationSpeed: 50
+  IdKey: 3

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class KeyInventory : MonoBehaviour
 {
-    public static bool[] keys = new bool[3];
+    public static bool[] keys = new bool[13];
 
     void Start()
     {

@@ -11,6 +11,7 @@ public class ItemPickUp : MonoBehaviour
     public float rotationSpeed = 50f;
     private bool isCollectible = false;
     private bool isRoate = false;
+    public int IdKey;
 
     private void Update()
     {
@@ -49,10 +50,17 @@ public class ItemPickUp : MonoBehaviour
         if (isCollectible)
         {
             Collect();
+            if(Item.itemType == Item.ItemType.Key)
+            {
+                Debug.Log("Pickup" + IdKey);
+                 KeyInventory.keys[IdKey]= true;
+            }
+            else{
             InventoryManager.Instance.Add(Item);
             OnCollected?.Invoke();
             audioManager.PlayPickUp(); 
             Destroy(gameObject);
+            }
         }
     }
 }
