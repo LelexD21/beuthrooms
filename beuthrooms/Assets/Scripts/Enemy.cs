@@ -64,7 +64,7 @@ public class Enemy : MonoBehaviour
     private void StartChasing()
     {
         isChasing = true;
-        audioManager.StartChasing();
+        //audioManager.StartChasing();
     }
 
     private void StopChasing()
