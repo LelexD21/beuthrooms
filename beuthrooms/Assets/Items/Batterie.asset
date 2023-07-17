@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21ddf13bade499546a98460a67814b0c, type: 3}
   m_Name: Batterie
   m_EditorClassIdentifier: 
-  id: 0
-  itemName: 
-  value: 0
-  icon: {fileID: 0}
-  itemType: 0
+  id: 9
+  itemName: batterie
+  value: 10
+  icon: {fileID: 21300000, guid: d765a781e2d3858478a76e12968f6061, type: 3}
+  itemType: 4
