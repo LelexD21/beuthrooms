@@ -75,20 +75,18 @@ public class FirstPersonController : MonoBehaviour
     {
         GroundCheck();
         Movement();
-
-        isMoving = (horiInput != 0 || vertInput != 0);
-         if (Input.GetKeyDown(interactionKey))
+        if (Input.GetKeyDown(interactionKey))
+        {
+            if (currentCollectible != null)
             {
-                if (currentCollectible != null)
-                {
-                    currentCollectible.OnCollectKeyPressed();
-                }
-                if (currentPickUp != null)
-                {
-                    currentPickUp.OnCollectKeyPressed();
-                }
+                currentCollectible.OnCollectKeyPressed();
             }
-
+            if (currentPickUp != null)
+            {
+                currentPickUp.OnCollectKeyPressed();
+            }
+        }
+        isMoving = (horiInput != 0 || vertInput != 0);
         if (isMoving)
         {
             if (Input.GetKey(sprintKey))
