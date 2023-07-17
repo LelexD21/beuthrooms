@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 3187453906631126754}
   - component: {fileID: 3187453906631126755}
   - component: {fileID: 3187453906631126752}
-  - component: {fileID: 3187453906631126753}
   - component: {fileID: -3592048553661764393}
+  - component: {fileID: -1145071917653094950}
+  - component: {fileID: 9026713527414518871}
   m_Layer: 0
   m_Name: Batterie 1
   m_TagString: Untagged
@@ -85,19 +86,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3187453906631126753
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3187453906631126767}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2a86e7b13f424c82943d8fe8530b2f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rotationSpeed: 50
 --- !u!64 &-3592048553661764393
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -112,3 +100,32 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2534964839176971238, guid: 14bfa5d47662b81468984375d23a06e7, type: 3}
+--- !u!114 &-1145071917653094950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3187453906631126767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9ce6db50bc2825479597c7c93b0ef8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  item: {fileID: 11400000, guid: 03983bacdc428bd409d74e85820d6528, type: 2}
+--- !u!114 &9026713527414518871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3187453906631126767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a39d44c481e990b49a32bb74103e6f3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Item: {fileID: 11400000, guid: 03983bacdc428bd409d74e85820d6528, type: 2}
+  audioManager: {fileID: 0}
+  rotationSpeed: 50
+  IdKey: 0

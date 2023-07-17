@@ -8,12 +8,15 @@ public class InventoryItemController : MonoBehaviour
 {
     public Item item;
     FirstPersonController controller;
+    Flashlight flashlight;
     Zettel zettel;
 
     void Start()
     {
         controller = FindObjectOfType<FirstPersonController>();
         zettel = FindObjectOfType<Zettel>();
+        flashlight = FindObjectOfType<Flashlight>();
+
     }
     void Update()
     {
@@ -32,7 +35,6 @@ public class InventoryItemController : MonoBehaviour
     
    public void UseItem()
     {
-        Debug.Log(item);
         if(item)
         {
             if(item.itemType == Item.ItemType.Zettel)
@@ -50,8 +52,10 @@ public class InventoryItemController : MonoBehaviour
                         controller.IncreaseHealth(item.value);
                         break;
                     case Item.ItemType.Key:
-                        Debug.Log("keyId_ " + item.value);
                         KeyInventory.keys[item.value]= true;
+                        break;
+                    case Item.ItemType.Batterie:
+                        flashlight.IncreaseBatteryLife(item.value);
                         break;
                     default:
                             break;

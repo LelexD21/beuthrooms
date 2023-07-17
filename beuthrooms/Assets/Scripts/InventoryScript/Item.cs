@@ -15,7 +15,8 @@ public class Item : ScriptableObject
         ClubMath,
         Zettel,
         Belasto,
-        Key
+        Key,
+        Batterie
     }
     // Start is called before the first frame update
     void Start()

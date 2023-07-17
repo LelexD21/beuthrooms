@@ -14,7 +14,6 @@ public class Flashlight : MonoBehaviour
     void Start()
     {
         FlashlightLight.gameObject.SetActive(false);
-        Collectible.OnCollected += IncreaseBatteryLife;
     }
     void Update()
     {
@@ -41,9 +40,9 @@ public class Flashlight : MonoBehaviour
             }
         }
     }
-    private void IncreaseBatteryLife()
+    public void IncreaseBatteryLife(int val)
     {
-        batterie += 100f;
+        batterie = batterie + val;
         batterie = Mathf.Clamp(batterie, 0.0f, batterieMax);
     }
 }
