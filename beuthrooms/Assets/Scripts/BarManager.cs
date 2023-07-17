@@ -96,7 +96,6 @@ public class BarManager : MonoBehaviour
     }
     public void TakeDamage(float damage){
         healthamount -= damage;
-        Debug.Log("takedamage" + damage);
     }
 
     public void Heal(float healing){

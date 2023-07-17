@@ -52,7 +52,6 @@ public class ItemPickUp : MonoBehaviour
             Collect();
             if(Item.itemType == Item.ItemType.Key)
             {
-                Debug.Log("Pickup" + IdKey);
                  KeyInventory.keys[IdKey]= true;
             }
             else{
