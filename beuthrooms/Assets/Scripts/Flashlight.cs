@@ -43,7 +43,7 @@ public class Flashlight : MonoBehaviour
     }
     private void IncreaseBatteryLife()
     {
-        batterie += 5.0f;
+        batterie += 100f;
         batterie = Mathf.Clamp(batterie, 0.0f, batterieMax);
     }
 }

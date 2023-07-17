@@ -13,7 +13,7 @@ public class StartMenuButtonControl : MonoBehaviour
         Debug.Log("New Game wurde geklickt");
         SceneManager.LoadScene("TestScene"); 
 
-        SceneManager.LoadScene("Main", LoadSceneMode.Additive); // loading second scene into the existent one
+        //SceneManager.LoadScene("Main", LoadSceneMode.Additive); // loading second scene into the existent one
     }
 
     // Spiel fortfahren

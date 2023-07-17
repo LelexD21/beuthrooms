@@ -17,7 +17,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/3.Stock.unity
     guid: 82cb110d97a204353a6c24a8590da674
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Main.unity
     guid: 2eb920d6d5b3e63469d6ddf646ea59ec
   - enabled: 1
@@ -29,7 +29,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/DeathScreen.unity
     guid: 6bc9b83b3214da44bbd3987b7382200f
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/EndGameScene.unity
     guid: 9962bf0359c6f6746b6643759abfdcdf
   m_configObjects:
